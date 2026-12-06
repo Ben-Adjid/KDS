@@ -44,7 +44,7 @@ class ContenusSeeder extends Seeder
             'faq.6.question' => 'Comment payer ?',
             'faq.6.reponse' => 'Le mode de paiement est convenu avec vous lors de la confirmation. Les moyens acceptés sont indiqués dans la confirmation.',
             'faq.7.question' => 'Acceptez-vous Airtel Money ?',
-            'faq.7.reponse' => 'Réponse à confirmer avec la cliente.',
+            'faq.7.reponse' => '',
             'faq.8.question' => 'Puis-je faire appel à vous à distance ?',
             'faq.8.reponse' => 'Oui. Les services sont réalisés à distance, par WhatsApp, e-mail et appel.',
             'faq.9.question' => 'Mes informations sont-elles confidentielles ?',

@@ -164,7 +164,7 @@ class PagesPubliquesTest extends TestCase
         $html = $this->get('/faq')->assertOk()->getContent();
 
         $this->assertSame(9, substr_count($html, '<details'));
-        $this->get('/faq')->assertSee('Acceptez-vous Airtel Money ?')->assertSee('Réponse à confirmer avec la cliente.');
+        $this->get('/faq')->assertSee('Acceptez-vous Airtel Money ?')->assertSee('À FOURNIR');
     }
 
     public function test_a_propos_mentionne_le_statut_sans_le_mot_virtuelle(): void

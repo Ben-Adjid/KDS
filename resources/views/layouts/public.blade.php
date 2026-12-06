@@ -93,9 +93,9 @@
 </main>
 
 <footer class="mt-auto bg-brand-900 text-brand-100">
-    <div class="mx-auto grid max-w-6xl gap-10 px-[var(--spacing-page)] py-12 md:grid-cols-3">
+    <div class="mx-auto grid max-w-6xl gap-6 px-[var(--spacing-page)] py-7 text-sm md:grid-cols-3 md:gap-8">
         <div>
-            <p class="text-lg font-bold text-white">Koubra Digital Service</p>
+            <p class="text-base font-bold text-white">Koubra Digital Service</p>
             @if ($slogan)
                 <p class="mt-2 text-brand-100">{{ $slogan }}</p>
             @endif
@@ -125,7 +125,7 @@
             </ul>
         </div>
     </div>
-    <p class="border-t border-brand-700 px-[var(--spacing-page)] py-5 text-center text-sm text-brand-100">
+    <p class="border-t border-brand-700 px-[var(--spacing-page)] py-3 text-center text-xs text-brand-100">
         © {{ now()->format('Y') }} Koubra Digital Service · en cours de formalisation
     </p>
 </footer>
