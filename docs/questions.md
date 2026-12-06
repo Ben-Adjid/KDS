@@ -107,3 +107,13 @@ Le cahier n'a pas été modifié. Les points de la section 25 du cahier sont rep
 | Q-65 | Sauvegarde quotidienne (V1-20, T-14) | Non implémentée dans cette phase : elle dépend de l'hébergement (Q-02). À traiter en phase 5 ou 6. |
 | Q-66 | Planification | `routes/console.php` déclare les tâches quotidiennes (00 h 20 à 00 h 30). Elles ne tourneront qu'avec le planificateur de l'hébergement (`schedule:run` chaque minute). |
 | Q-67 | Clients | La page regroupe les commandes par téléphone, sans compte (cahier §9). Aucune fiche détaillée en V1. |
+
+## H. Phase 5 : points à valider
+
+| N° | Sujet | Constat |
+|---|---|---|
+| Q-68 | Image de partage | L'image 1200 × 630 ne contient que le nom de la marque et le slogan. À remplacer par le logo et la photo une fois fournis. |
+| Q-69 | Format des images | Aucune photo fournie à ce stade : pas d'image WebP à convertir. À faire à l'intégration des photos. |
+| Q-70 | Test de vitesse T-18 | Mesuré en local sans connexion lente simulée. À exécuter en phase 6 sur le site hébergé. |
+| Q-71 | Partage Facebook T-11 | Exige une adresse publique. À exécuter en phase 6. |
+| Q-72 | HTTPS annoncé | La politique de confidentialité indique que le site est servi en HTTPS : cela doit être vrai à la mise en ligne (Q-02). |
