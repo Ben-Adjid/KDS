@@ -22,7 +22,7 @@
                     </li>
                 @endforeach
             </ul>
-            <div class="mt-10">{{ $temoignages->links() }}</div>
+            <div class="mt-10">{{ $temoignages->links("pagination.precedent-suivant") }}</div>
         @endif
     </section>
 @endsection

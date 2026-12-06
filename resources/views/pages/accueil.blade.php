@@ -6,7 +6,7 @@
 @section('contenu')
     {{-- Bandeau principal (§5.1, bloc 1) --}}
     <section class="bg-gradient-to-br from-brand-50 via-white to-brand-50">
-        <div class="apparition mx-auto grid max-w-6xl gap-10 px-[var(--spacing-page)] py-16 md:grid-cols-2 md:items-center">
+        <div class="mx-auto grid max-w-6xl gap-10 px-[var(--spacing-page)] py-16 md:grid-cols-2 md:items-center">
             <div>
                 <h1 class="text-3xl font-bold leading-tight tracking-tight text-brand-900 sm:text-4xl lg:text-5xl">{!! texte('accueil.titre') !!}</h1>
                 <p class="mt-5 text-lg text-muted">{!! texte('accueil.sous_titre') !!}</p>

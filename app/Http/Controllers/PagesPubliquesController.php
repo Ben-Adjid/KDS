@@ -61,7 +61,7 @@ class PagesPubliquesController extends Controller
                 ->with('service')
                 ->when($type, fn ($requete) => $requete->where('type', $type))
                 ->orderBy('ordre')
-                ->paginate(12)
+                ->simplePaginate(12)
                 ->withQueryString(),
             'typeChoisi' => $type,
         ]);
@@ -70,7 +70,7 @@ class PagesPubliquesController extends Controller
     public function temoignages(): View
     {
         return view('pages.temoignages', [
-            'temoignages' => Temoignage::public()->latest('accord_at')->paginate(6),
+            'temoignages' => Temoignage::public()->latest('accord_at')->simplePaginate(6),
         ]);
     }
 

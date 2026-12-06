@@ -92,7 +92,7 @@
     </nav>
 </header>
 
-<main id="contenu" class="flex-1">
+<main id="contenu" class="apparition flex-1">
     @yield('contenu')
 </main>
 

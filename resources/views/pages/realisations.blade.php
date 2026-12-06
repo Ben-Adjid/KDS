@@ -51,7 +51,7 @@
                     </li>
                 @endforeach
             </ul>
-            <div class="mt-10">{{ $realisations->links() }}</div>
+            <div class="mt-10">{{ $realisations->links("pagination.precedent-suivant") }}</div>
         @endif
     </section>
 @endsection

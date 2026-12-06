@@ -2,7 +2,7 @@
 @props(['titre', 'surtitre' => null, 'chapeau' => null])
 
 <header class="border-b border-line bg-gradient-to-b from-brand-50 to-white">
-    <div class="apparition mx-auto max-w-6xl px-[var(--spacing-page)] py-12 sm:py-14">
+    <div class="mx-auto max-w-6xl px-[var(--spacing-page)] py-12 sm:py-14">
         @if ($surtitre)
             <p class="text-sm font-semibold uppercase tracking-wide text-brand-600">{{ $surtitre }}</p>
         @endif
