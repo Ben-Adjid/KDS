@@ -18,11 +18,14 @@
 
     <section class="mx-auto max-w-6xl px-[var(--spacing-page)] py-12">
 
-        <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filtrer par type de document">
+        <nav class="mt-6 flex flex-wrap gap-2" aria-label="Filtrer par type de document">
             @foreach ($filtres as $valeur => $libelle)
-                <button type="button" class="min-h-11 rounded-full border border-brand-700 px-4 py-2 text-sm font-semibold text-brand-700 aria-pressed:bg-brand-700 aria-pressed:text-white" data-filtre="{{ $valeur }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ $libelle }}</button>
+                @php($actif = ($typeChoisi ?? null) === $valeur || ($valeur === 'tous' && $typeChoisi === null))
+                <a href="{{ $valeur === 'tous' ? url('/realisations') : url('/realisations?type='.$valeur) }}"
+                   @if ($actif) aria-current="true" @endif
+                   class="inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold no-underline transition-colors {{ $actif ? 'border-brand-700 bg-brand-700 text-white' : 'border-brand-700 text-brand-700 hover:bg-brand-50' }}">{{ $libelle }}</a>
             @endforeach
-        </div>
+        </nav>
 
         @if ($realisations->isEmpty())
             <div class="mt-10 rounded-lg bg-brand-50 p-6">
@@ -42,12 +45,13 @@
         @else
             <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($realisations as $realisation)
-                    <li data-type="{{ $realisation->type }}" class="carte">
+                    <li class="carte">
                         <p class="text-sm font-semibold text-muted">{{ $realisation->service?->nom }} · anonymisé</p>
                         <p class="mt-2 font-semibold">{{ $realisation->titre }}</p>
                     </li>
                 @endforeach
             </ul>
+            <div class="mt-10">{{ $realisations->links() }}</div>
         @endif
     </section>
 @endsection

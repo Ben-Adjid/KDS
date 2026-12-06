@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Contacts;
 use App\Filament\Resources\Contacts\Pages\ListContacts;
 use App\Models\DemandeContact;
 use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -49,12 +50,15 @@ class ContactResource extends Resource
                     ->modalDescription('Le message sort de la liste des messages à traiter. Vous pourrez le retrouver dans la liste.')
                     ->modalSubmitActionLabel('Oui, marquer traité')
                     ->modalCancelActionLabel('Annuler')
-                    ->successNotificationTitle('Message marqué comme traité')
                     ->action(function (DemandeContact $record) {
                         // Affectation directe : « traitee_at » n'est pas une donnée saisissable (mass assignment).
                         $record->traitee_at = now();
                         $record->save();
-                    }),
+                    })
+                    ->successNotification(fn (DemandeContact $record) => Notification::make()
+                        ->success()
+                        ->title('Message enregistré comme traité')
+                        ->body('Le message de '.$record->nom.' est classé comme traité le '.$record->traitee_at->format('d/m/Y à H\hi').'.')),
             ])
             ->defaultSort('created_at', 'desc');
     }

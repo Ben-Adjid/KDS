@@ -13,6 +13,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -76,7 +77,10 @@ class RealisationResource extends Resource
                     ->modalDescription('Elle disparaît du site et de la liste. Les données sont conservées, sans être affichées.')
                     ->modalSubmitActionLabel('Oui, supprimer')
                     ->modalCancelActionLabel('Annuler')
-                    ->successNotificationTitle('Réalisation supprimée'),
+                    ->successNotification(fn (Realisation $record) => Notification::make()
+                        ->success()
+                        ->title('Réalisation supprimée')
+                        ->body('« '.$record->titre.' » ne figure plus sur le site ni dans la liste. Les données restent conservées.')),
             ])
             ->defaultSort('ordre');
     }

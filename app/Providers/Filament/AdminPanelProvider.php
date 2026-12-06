@@ -30,6 +30,11 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Koubra Digital Service')
             ->login(ConnexionAdmin::class)
             ->registration(null)
+            // Même apparence claire que le site public ; thème du projet pour les vues personnalisées.
+            ->darkMode(false)
+            ->viteTheme('resources/css/filament/admin/theme.css')
+            ->sidebarCollapsibleOnDesktop()
+            ->unsavedChangesAlerts()
             // Couleur principale provisoire, à remplacer par la couleur du logo (Q-03, à confirmer).
             ->colors([
                 'primary' => Color::hex('#1F3A5F'),

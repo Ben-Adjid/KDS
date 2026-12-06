@@ -1,0 +1,5 @@
+/* Thème de l'administration : socle Filament, avec les vues du projet compilées par Tailwind. */
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament';
+@source '../../../../resources/views/filament';

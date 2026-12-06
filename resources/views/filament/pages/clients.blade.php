@@ -29,5 +29,9 @@
                 </tbody>
             </table>
         </div>
+
+        <div class="mt-4">
+            <x-filament::pagination :paginator="$clients" />
+        </div>
     @endif
 </x-filament-panels::page>

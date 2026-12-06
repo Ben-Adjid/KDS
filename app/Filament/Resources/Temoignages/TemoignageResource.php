@@ -13,6 +13,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -72,7 +73,10 @@ class TemoignageResource extends Resource
                     ->modalDescription('Il disparaît du site et de la liste. Les données sont conservées, sans être affichées.')
                     ->modalSubmitActionLabel('Oui, supprimer')
                     ->modalCancelActionLabel('Annuler')
-                    ->successNotificationTitle('Témoignage supprimé'),
+                    ->successNotification(fn (Temoignage $record) => Notification::make()
+                        ->success()
+                        ->title('Témoignage supprimé')
+                        ->body('Le témoignage de '.$record->prenom.' ne figure plus sur le site ni dans la liste. Les données restent conservées.')),
             ]);
     }
 

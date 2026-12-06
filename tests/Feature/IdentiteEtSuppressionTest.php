@@ -96,7 +96,8 @@ class IdentiteEtSuppressionTest extends TestCase
         Livewire::actingAs($this->admin())
             ->test(ListContacts::class)
             ->callTableAction('marquerTraitee', $message)
-            ->callMountedAction();
+            ->callMountedAction()
+            ->assertNotified('Message enregistré comme traité');
 
         $this->assertNotNull($message->fresh()->traitee_at);
     }
@@ -110,7 +111,8 @@ class IdentiteEtSuppressionTest extends TestCase
         Livewire::actingAs($this->admin())
             ->test(ListTemoignages::class)
             ->callTableAction(DeleteAction::getDefaultName(), $temoignage)
-            ->callMountedAction();
+            ->callMountedAction()
+            ->assertNotified('Témoignage supprimé');
 
         // Suppression douce : la ligne reste en base, mais n'est plus affichée.
         $this->assertSoftDeleted('temoignages', ['id' => $temoignage->id]);
@@ -127,7 +129,8 @@ class IdentiteEtSuppressionTest extends TestCase
         Livewire::actingAs($this->admin())
             ->test(ListRealisations::class)
             ->callTableAction(DeleteAction::getDefaultName(), $realisation)
-            ->callMountedAction();
+            ->callMountedAction()
+            ->assertNotified('Réalisation supprimée');
 
         $this->assertSoftDeleted('realisations', ['id' => $realisation->id]);
         $this->get('/realisations')->assertDontSee('Réalisation à supprimer');

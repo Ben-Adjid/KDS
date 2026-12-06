@@ -22,6 +22,7 @@
                     </li>
                 @endforeach
             </ul>
+            <div class="mt-10">{{ $temoignages->links() }}</div>
         @endif
     </section>
 @endsection

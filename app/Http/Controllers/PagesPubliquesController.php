@@ -7,6 +7,7 @@ use App\Models\Realisation;
 use App\Models\Service;
 use App\Models\Temoignage;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
 // Pages publiques de la version 1 (cahier §5). Les prix et les services viennent de la base (V1-01).
@@ -50,17 +51,26 @@ class PagesPubliquesController extends Controller
         ]);
     }
 
-    public function realisations(): View
+    public function realisations(Request $requete): View
     {
+        $types = ['cv', 'lettre', 'stage_emploi', 'administrative', 'amelioration'];
+        $type = in_array($requete->query('type'), $types, true) ? $requete->query('type') : null;
+
         return view('pages.realisations', [
-            'realisations' => Realisation::publique()->with('service')->orderBy('ordre')->get(),
+            'realisations' => Realisation::publique()
+                ->with('service')
+                ->when($type, fn ($requete) => $requete->where('type', $type))
+                ->orderBy('ordre')
+                ->paginate(12)
+                ->withQueryString(),
+            'typeChoisi' => $type,
         ]);
     }
 
     public function temoignages(): View
     {
         return view('pages.temoignages', [
-            'temoignages' => Temoignage::public()->latest('accord_at')->get(),
+            'temoignages' => Temoignage::public()->latest('accord_at')->paginate(6),
         ]);
     }
 
