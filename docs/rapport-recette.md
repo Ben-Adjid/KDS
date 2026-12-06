@@ -5,7 +5,7 @@ Date : 2026-12-06 · Environnement : local (PHP 8.5, MySQL 8.0, SQLite en mémoi
 ## Méthode
 
 - **Tests automatisés** : `php artisan test`, 88 tests, 400 assertions, tous réussis. Les tests sont regroupés par phase dans `tests/Feature/`. Les numéros T-xx citées dans les commentaires des tests renvoient à ce rapport.
-- **Vérifications manuelles** : navigateur à 375 px (T-01), audit d'accessibilité avec axe-core 4 (T-17), mesure de performance locale (T-18), restauration de sauvegarde sur base de test (T-14).
+- **Vérifications manuelles** : navigateur à 375 px (T-01, dont les quatre pages de détail restantes et la fiche de commande), audit d'accessibilité avec axe-core 4 (T-17), mesure de performance locale (T-18), restauration de sauvegarde sur base de test (T-14).
 - **Mise en ligne** : aucune. Les tests qui dépendent d'une adresse publique ou d'un environnement séparé sont marqués « à exécuter en ligne ».
 
 ## Résultats
@@ -51,7 +51,7 @@ Suite complète après les dernières modifications : **88/88 réussis**.
 3. **T-18** : mesure sur le site hébergé avec connexion lente simulée (Q-70).
 4. **Tâches planifiées et sauvegarde quotidienne** : nécessitent un cron `schedule:run` sur l'hébergement (Q-02, Q-65, Q-66). Non vérifiées en production.
 5. **E-mails** : tests réalisés avec le mode `log` et un envoi en file synchrone. Aucun envoi réel vers un serveur SMTP n'a été fait.
-6. **Commandes Filament** : détail et actions de commande vérifiés par les tests et sur la page de liste dans le navigateur, pas encore à l'écran avec des données réelles.
+6. **Commandes Filament** : la fiche de commande a été vérifiée à l'écran à 375 px avec une commande de test (2026-12-06, supprimée ensuite). Les actions du détail (changer le statut, modifier le montant, correction, note) sont couvertes par les tests, pas encore cliquées à l'écran.
 7. **Hors V1** : lignes de commande détaillées (DO-01, Q-57), retenue sur annulation (AN-02, Q-61), brouillon hors ligne (Q-07, Q-59) et messages de contact envoyés par e-mail (Q-56) ne sont pas implémentés.
 
 ## Validation
