@@ -27,6 +27,12 @@ class ContenuResource extends Resource
 
     protected static ?string $navigationLabel = 'Contenu du site';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Contenu du site';
+
+    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedDocumentText;
+
+    protected static ?int $navigationSort = 1;
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([

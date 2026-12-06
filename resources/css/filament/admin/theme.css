@@ -114,3 +114,91 @@ body:has(.fi-simple-page) {
     text-transform: uppercase;
     color: #4a5565;
 }
+
+/* Barre latérale : séparation nette, titres de groupe, élément actif en bleu nuit. */
+.fi-sidebar {
+    border-right: 1px solid #d6dce5;
+    box-shadow: 1px 0 0 rgb(20 38 63 / 0.02);
+}
+
+.fi-sidebar-group-label {
+    margin-top: 1.25rem;
+    padding-inline: 1rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b7585;
+}
+
+.fi-sidebar-item-btn {
+    margin-inline: 0.5rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fi-sidebar-item-btn:hover {
+    background-color: #eef3f9;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar-item.fi-active .fi-sidebar-item-btn {
+    background-color: #1f3a5f;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgb(31 58 95 / 0.2);
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-icon {
+    color: #ffffff;
+}
+
+/* Barre supérieure : ombre légère pour la détacher du contenu. */
+.fi-topbar > nav {
+    box-shadow: 0 1px 3px rgb(20 38 63 / 0.08);
+}
+
+/* Sélecteur « par page » : un seul cadre propre, arrondi, aux couleurs de la marque. */
+.fi-pagination-records-per-page-select-ctn {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid #d6dce5;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+}
+
+.fi-pagination-records-per-page-select {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+    color: #4a5565;
+}
+
+.fi-pagination-records-per-page-select-ctn select {
+    border: 0;
+    border-left: 1px solid #d6dce5;
+    padding: 0.4rem 2rem 0.4rem 0.75rem;
+    background-color: #f7f9fb;
+    font-weight: 600;
+    color: #14263f;
+    border-radius: 0;
+}
+
+/* Pagination : boutons et page active dans la couleur de marque. */
+.fi-pagination-item-btn[aria-current="page"],
+.fi-pagination-item.fi-active .fi-pagination-item-btn {
+    background-color: #1f3a5f;
+    color: #ffffff;
+}
+
+/* Un seul cadre autour du sélecteur « par page » (le libellé n'en ajoute pas). */
+.fi-pagination-records-per-page-select {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* Libellé de l'élément actif lisible sur le fond bleu nuit. */
+.fi-sidebar-item.fi-active .fi-sidebar-item-label {
+    color: #ffffff;
+    font-weight: 600;
+}

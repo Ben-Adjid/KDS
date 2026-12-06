@@ -34,6 +34,12 @@ class TemoignageResource extends Resource
 
     protected static ?string $navigationLabel = 'Témoignages';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Contenu du site';
+
+    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedStar;
+
+    protected static ?int $navigationSort = 4;
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([

@@ -39,6 +39,12 @@ class CommandeResource extends Resource
 
     protected static ?string $navigationLabel = 'Commandes';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Activité';
+
+    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedShoppingBag;
+
+    protected static ?int $navigationSort = 1;
+
     protected static ?string $recordTitleAttribute = 'numero';
 
     public static function infolist(Schema $schema): Schema

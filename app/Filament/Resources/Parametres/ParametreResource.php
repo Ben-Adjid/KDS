@@ -29,6 +29,12 @@ class ParametreResource extends Resource
 
     protected static ?string $navigationLabel = 'Paramètres';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Réglages';
+
+    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedCog6Tooth;
+
+    protected static ?int $navigationSort = 1;
+
     public const IMAGES = ['logo', 'photo_fondatrice'];
 
     // Nom affiché pour les images (au lieu du repère technique).

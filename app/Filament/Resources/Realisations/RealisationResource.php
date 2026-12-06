@@ -34,6 +34,12 @@ class RealisationResource extends Resource
 
     protected static ?string $navigationLabel = 'Réalisations';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Contenu du site';
+
+    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedPhoto;
+
+    protected static ?int $navigationSort = 3;
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([

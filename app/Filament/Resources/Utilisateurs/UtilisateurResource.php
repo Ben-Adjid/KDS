@@ -30,6 +30,12 @@ class UtilisateurResource extends Resource
 
     protected static ?string $navigationLabel = 'Utilisateurs';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Réglages';
+
+    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedUserGroup;
+
+    protected static ?int $navigationSort = 2;
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([

@@ -36,6 +36,12 @@ class ServiceResource extends Resource
 
     protected static ?string $navigationLabel = 'Services et packs';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Contenu du site';
+
+    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedRectangleStack;
+
+    protected static ?int $navigationSort = 2;
+
     protected static ?string $recordTitleAttribute = 'nom';
 
     public static function form(Schema $schema): Schema

@@ -25,6 +25,12 @@ class ContactResource extends Resource
 
     protected static ?string $navigationLabel = 'Messages de contact';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Activité';
+
+    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedEnvelope;
+
+    protected static ?int $navigationSort = 2;
+
     public static function form(Schema $schema): Schema
     {
         return $schema;

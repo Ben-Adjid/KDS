@@ -16,6 +16,12 @@ class Clients extends Page
 
     protected static ?string $navigationLabel = 'Clients';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Activité';
+
+    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedUsers;
+
+    protected static ?int $navigationSort = 3;
+
     protected static ?string $title = 'Clients';
 
     public function getClients(): LengthAwarePaginator

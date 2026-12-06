@@ -23,6 +23,12 @@ class JournalResource extends Resource
 
     protected static ?string $navigationLabel = 'Journal';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Réglages';
+
+    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedClipboardDocumentList;
+
+    protected static ?int $navigationSort = 3;
+
     protected static ?string $slug = 'journal';
 
     // Libellés français des actions et des objets enregistrés (valeurs techniques conservées en base).
