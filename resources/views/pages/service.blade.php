@@ -4,6 +4,23 @@
 @section('titre', $service->nom.' | Koubra Digital Service')
 @section('description', 'Prix, délai indicatif et correction incluse pour '.mb_strtolower($service->nom).' chez Koubra Digital Service.')
 
+@section('structure')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        'name' => $service->nom,
+        'description' => $service->description ?: ($service->resume ?: $service->nom),
+        'provider' => ['@type' => 'Organization', 'name' => 'Koubra Digital Service'],
+        'areaServed' => 'TD',
+        'offers' => [
+            '@type' => 'Offer',
+            'price' => $service->prix_fcfa,
+            'priceCurrency' => 'XOF',
+            'url' => url('/services/'.$service->slug),
+        ],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+@endsection
+
 @section('contenu')
     <article class="mx-auto max-w-3xl px-[--spacing-page] py-12">
         {{-- 1. Titre --}}

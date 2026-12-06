@@ -3,6 +3,7 @@
 use App\Http\Controllers\CommandeController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PagesPubliquesController;
+use App\Http\Controllers\PlanDuSiteController;
 use Illuminate\Support\Facades\Route;
 
 // Pages publiques de la version 1 (cahier §4.3 et §5).
@@ -27,3 +28,6 @@ Route::post('/contact', [ContactController::class, 'store'])->middleware('thrott
 Route::view('/mentions-legales', 'pages.mentions-legales')->name('mentions-legales');
 Route::view('/confidentialite', 'pages.confidentialite')->name('confidentialite');
 Route::view('/conditions', 'pages.conditions')->name('conditions');
+
+// Référencement (cahier §16) : plan du site.
+Route::get('/sitemap.xml', PlanDuSiteController::class)->name('sitemap');

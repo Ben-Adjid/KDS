@@ -5,6 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('titre', 'Koubra Digital Service')</title>
     <meta name="description" content="@yield('description', 'Koubra Digital Service : rédaction de CV, lettres de motivation et documents administratifs.')">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    {{-- Partage (Open Graph, V1-22) : image 1200 x 630 générée à partir du nom de la marque. --}}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Koubra Digital Service">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="@yield('titre', 'Koubra Digital Service')">
+    <meta property="og:description" content="@yield('description', 'Koubra Digital Service : rédaction de CV, lettres de motivation et documents administratifs.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/og-accueil.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Koubra Digital Service : rédaction de CV et de lettres">
+    <meta name="twitter:card" content="summary_large_image">
+
+    {{-- Données structurées : l'entreprise sur toutes les pages, les services sur leur fiche. --}}
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        'name' => 'Koubra Digital Service',
+        'url' => url('/'),
+        'email' => \App\Models\Parametre::valeur('email_public'),
+        'telephone' => \App\Models\Parametre::valeur('whatsapp_numero'),
+        'areaServed' => 'TD',
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+    @yield('structure')
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-screen flex-col">
