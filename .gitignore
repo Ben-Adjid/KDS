@@ -1,0 +1,12 @@
+﻿# Secrets : jamais dans le dépôt
+.env
+.env.*
+!.env.example
+
+# Fichiers clients d'origine (sources Word, non versionnés)
+*.docx
+*.dotx
+
+# Dépendances et caches (Laravel, à compléter en phase 1)
+/vendor
+/node_modules
