@@ -24,7 +24,9 @@ class UtilisateurResource extends Resource
 
     protected static ?string $modelLabel = 'utilisateur';
 
-    protected static ?string $pluralModelLabel = 'utilisateurs';
+    protected static ?string $pluralModelLabel = 'Utilisateurs';
+
+    protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $navigationLabel = 'Utilisateurs';
 

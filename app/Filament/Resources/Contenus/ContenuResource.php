@@ -21,7 +21,9 @@ class ContenuResource extends Resource
 
     protected static ?string $modelLabel = 'texte';
 
-    protected static ?string $pluralModelLabel = 'textes du site';
+    protected static ?string $pluralModelLabel = 'Textes du site';
+
+    protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $navigationLabel = 'Contenu du site';
 

@@ -26,7 +26,9 @@ class RealisationResource extends Resource
 
     protected static ?string $modelLabel = 'réalisation';
 
-    protected static ?string $pluralModelLabel = 'réalisations';
+    protected static ?string $pluralModelLabel = 'Réalisations';
+
+    protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $navigationLabel = 'Réalisations';
 

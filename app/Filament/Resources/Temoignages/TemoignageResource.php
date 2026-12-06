@@ -26,7 +26,9 @@ class TemoignageResource extends Resource
 
     protected static ?string $modelLabel = 'témoignage';
 
-    protected static ?string $pluralModelLabel = 'témoignages';
+    protected static ?string $pluralModelLabel = 'Témoignages';
+
+    protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $navigationLabel = 'Témoignages';
 

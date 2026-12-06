@@ -21,7 +21,9 @@ class ParametreResource extends Resource
 
     protected static ?string $modelLabel = 'paramètre';
 
-    protected static ?string $pluralModelLabel = 'paramètres';
+    protected static ?string $pluralModelLabel = 'Paramètres';
+
+    protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $navigationLabel = 'Paramètres';
 

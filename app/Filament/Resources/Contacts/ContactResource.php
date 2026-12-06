@@ -18,7 +18,9 @@ class ContactResource extends Resource
 
     protected static ?string $modelLabel = 'message de contact';
 
-    protected static ?string $pluralModelLabel = 'messages de contact';
+    protected static ?string $pluralModelLabel = 'Messages de contact';
+
+    protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $navigationLabel = 'Messages de contact';
 

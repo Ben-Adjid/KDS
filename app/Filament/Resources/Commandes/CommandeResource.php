@@ -33,7 +33,9 @@ class CommandeResource extends Resource
 
     protected static ?string $modelLabel = 'commande';
 
-    protected static ?string $pluralModelLabel = 'commandes';
+    protected static ?string $pluralModelLabel = 'Commandes';
+
+    protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $navigationLabel = 'Commandes';
 

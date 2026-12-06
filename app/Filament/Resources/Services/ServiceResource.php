@@ -30,7 +30,9 @@ class ServiceResource extends Resource
 
     protected static ?string $modelLabel = 'service';
 
-    protected static ?string $pluralModelLabel = 'services et packs';
+    protected static ?string $pluralModelLabel = 'Services et packs';
+
+    protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $navigationLabel = 'Services et packs';
 

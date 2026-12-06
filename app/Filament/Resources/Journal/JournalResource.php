@@ -17,11 +17,39 @@ class JournalResource extends Resource
 
     protected static ?string $modelLabel = 'entrée du journal';
 
-    protected static ?string $pluralModelLabel = 'journal d\'activité';
+    protected static ?string $pluralModelLabel = 'Journal d\'activité';
+
+    protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $navigationLabel = 'Journal';
 
     protected static ?string $slug = 'journal';
+
+    // Libellés français des actions et des objets enregistrés (valeurs techniques conservées en base).
+    private const ACTIONS = [
+        'connexion_reussie' => 'Connexion réussie',
+        'connexion_echec' => 'Échec de connexion',
+        'connexion_bloquee' => 'Connexion bloquée',
+        'compte_bloque' => 'Compte bloqué 15 minutes',
+        'statut_modifie' => 'Statut modifié',
+        'montant_modifie' => 'Montant modifié',
+        'correction_demandee' => 'Correction demandée',
+        'prix_modifie' => 'Prix modifié',
+        'publication_modifiee' => 'Publication modifiée',
+        'modification' => 'Modification',
+        'suppression' => 'Suppression',
+        'anonymisation' => 'Anonymisation',
+    ];
+
+    private const OBJETS = [
+        'User' => 'Utilisateur',
+        'Commande' => 'Commande',
+        'Service' => 'Service',
+        'Realisation' => 'Réalisation',
+        'Temoignage' => 'Témoignage',
+        'Contenu' => 'Texte du site',
+        'Parametre' => 'Paramètre',
+    ];
 
     public static function table(Table $table): Table
     {
@@ -29,8 +57,10 @@ class JournalResource extends Resource
             ->columns([
                 TextColumn::make('created_at')->label('Date')->dateTime('d/m/Y H:i:s')->sortable(),
                 TextColumn::make('auteur.name')->label('Auteur')->placeholder('Système'),
-                TextColumn::make('action')->searchable(),
-                TextColumn::make('cible_type')->label('Objet'),
+                TextColumn::make('action')->label('Action')->searchable()
+                    ->formatStateUsing(fn (string $state) => self::ACTIONS[$state] ?? $state),
+                TextColumn::make('cible_type')->label('Objet')
+                    ->formatStateUsing(fn (string $state) => self::OBJETS[class_basename($state)] ?? class_basename($state)),
                 TextColumn::make('cible_id')->label('N°'),
                 TextColumn::make('avant')->label('Avant')->formatStateUsing(fn ($state) => $state ? json_encode($state, JSON_UNESCAPED_UNICODE) : '—')->limit(60),
                 TextColumn::make('apres')->label('Après')->formatStateUsing(fn ($state) => $state ? json_encode($state, JSON_UNESCAPED_UNICODE) : '—')->limit(60),
