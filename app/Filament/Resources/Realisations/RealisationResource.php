@@ -35,7 +35,7 @@ class RealisationResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Exemple')->columns(2)->schema([
+            Section::make('Contenu')->columns(2)->schema([
                 TextInput::make('titre')->required()->maxLength(150),
                 Select::make('type')->required()->options([
                     'cv' => 'CV', 'lettre' => 'Lettre de motivation', 'stage_emploi' => 'Demande d\'emploi ou de stage',
@@ -46,7 +46,7 @@ class RealisationResource extends Resource
                 FileUpload::make('image_path')->label('Image anonymisée')->image()->disk('public')->directory('realisations'),
                 FileUpload::make('avant_image_path')->label('Image avant (amélioration de CV, avec accord)')->image()->disk('public')->directory('realisations'),
             ]),
-            Section::make('Publication (TB-03)')->columns(2)->schema([
+            Section::make('Publication')->columns(2)->schema([
                 Toggle::make('anonymisee')->label('Anonymisation confirmée')
                     ->helperText('Nom, téléphone, adresse et autres données personnelles retirés de l\'image.'),
                 DateTimePicker::make('accord_at')->label('Accord écrit reçu le')

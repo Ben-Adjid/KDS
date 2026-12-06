@@ -43,7 +43,7 @@ class UtilisateurResource extends Resource
                 ->required(fn (string $operation) => $operation === 'create')
                 ->dehydrated(fn ($state) => filled($state))
                 ->dehydrateStateUsing(fn ($state) => Hash::make($state))
-                ->helperText('Laisser vide pour conserver le mot de passe actuel.'),
+                ->helperText(fn (string $operation) => $operation === 'edit' ? 'Laisser vide pour conserver le mot de passe actuel.' : null),
             Toggle::make('actif')->label('Compte actif')->default(true),
         ]);
     }

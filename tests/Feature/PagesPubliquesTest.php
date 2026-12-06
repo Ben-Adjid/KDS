@@ -127,7 +127,7 @@ class PagesPubliquesTest extends TestCase
         ]);
 
         $this->get('/realisations')->assertSee('CV anonymisé de test')->assertDontSee('Des exemples arrivent bientôt.');
-        $this->get('/')->assertSee('Voir toutes les réalisations');
+        $this->get('/')->assertSee('Voir toutes les réalisations')->assertSee('CV anonymisé de test');
     }
 
     public function test_temoignages_etat_vide_sans_faux_avis(): void

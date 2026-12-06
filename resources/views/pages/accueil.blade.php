@@ -76,8 +76,21 @@
     @if ($realisations->isNotEmpty())
         <section class="bg-surface py-12" aria-labelledby="realisations-accueil">
             <div class="mx-auto max-w-6xl px-[var(--spacing-page)]">
-                <h2 id="realisations-accueil" class="titre-section">Réalisations</h2>
-                <p class="mt-3"><a href="/realisations" class="font-semibold text-brand-700">Voir toutes les réalisations</a></p>
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <h2 id="realisations-accueil" class="titre-section">Exemples de réalisations</h2>
+                        <p class="mt-2 text-muted">Des exemples anonymisés, publiés avec l'accord écrit des personnes concernées.</p>
+                    </div>
+                    <a href="/realisations" class="font-semibold text-brand-700 underline-offset-4 hover:underline">Voir toutes les réalisations</a>
+                </div>
+                <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($realisations as $realisation)
+                        <li class="carte">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-muted">{{ $realisation->service?->nom ?? 'Exemple' }} · anonymisé</p>
+                            <p class="mt-2 font-semibold text-brand-900">{{ $realisation->titre }}</p>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
         </section>
     @endif

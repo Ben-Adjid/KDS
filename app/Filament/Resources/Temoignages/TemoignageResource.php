@@ -45,7 +45,7 @@ class TemoignageResource extends Resource
                 TextInput::make('note')->numeric()->integer()->minValue(1)->maxValue(5),
                 Textarea::make('texte')->required()->rows(4)->columnSpanFull(),
             ]),
-            Section::make('Publication (TB-03)')->columns(2)->schema([
+            Section::make('Publication')->columns(2)->schema([
                 DateTimePicker::make('accord_at')->label('Accord écrit reçu le'),
                 Toggle::make('publie')->label('Publié sur le site'),
             ]),
