@@ -31,6 +31,12 @@ class ParametreResource extends Resource
 
     public const IMAGES = ['logo', 'photo_fondatrice'];
 
+    // Nom affiché pour les images (au lieu du repère technique).
+    public const LIBELLES_IMAGES = [
+        'logo' => 'Logo du site',
+        'photo_fondatrice' => 'Photo de la fondatrice',
+    ];
+
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
@@ -38,7 +44,7 @@ class ParametreResource extends Resource
             Textarea::make('valeur')->label('Valeur')->rows(3)
                 ->visible(fn (?Parametre $record) => ! self::estImage($record))
                 ->dehydrated(fn (?Parametre $record) => ! self::estImage($record)),
-            FileUpload::make('valeur')->label('Image')
+            FileUpload::make('valeur')->label(fn (?Parametre $record) => self::LIBELLES_IMAGES[$record?->cle] ?? 'Image')
                 ->helperText('PNG, JPG ou WebP, 2 Mo maximum. Une nouvelle image remplace l\'ancienne.')
                 ->image()
                 ->maxSize(2048)
@@ -54,7 +60,8 @@ class ParametreResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('cle')->label('Repère')->searchable(),
+                TextColumn::make('cle')->label('Repère')->searchable()
+                    ->formatStateUsing(fn (string $state) => self::LIBELLES_IMAGES[$state] ?? $state),
                 TextColumn::make('valeur')->label('Valeur')->limit(80)->placeholder('À FOURNIR')
                     ->formatStateUsing(fn (?string $state, Parametre $record) => self::estImage($record)
                         ? ($state ? 'Image envoyée' : null)

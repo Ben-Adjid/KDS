@@ -12,6 +12,8 @@
     <x-page-entete titre="Commander" surtitre="Nouvelle demande" chapeau="Quelques informations suffisent pour lancer votre dossier." />
 
     <section class="mx-auto max-w-2xl px-[var(--spacing-page)] py-12">
+        <p class="mb-6"><a href="/" class="font-semibold text-brand-700 underline-offset-4 hover:underline">← Retour à l'accueil</a></p>
+
         <p class="rounded-md border-l-4 border-brand-600 bg-surface p-4 text-base text-ink">
             Votre demande ne donne lieu à aucun paiement immédiat sur le site. Le tarif définitif vous est confirmé avant le début du travail.
         </p>
@@ -110,7 +112,10 @@
                 @error('accord')<p id="erreur-accord" class="{{ $erreur }}">{{ $message }}</p>@enderror
             </div>
 
-            <button type="submit" class="btn-principal w-full sm:w-auto">Envoyer ma demande</button>
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <button type="submit" class="btn-principal w-full sm:w-auto">Envoyer ma demande</button>
+                <a href="/services" class="btn-secondaire w-full sm:w-auto">Annuler</a>
+            </div>
         </form>
     </section>
 @endsection
