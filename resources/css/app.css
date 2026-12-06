@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+
+/*
+ * Design tokens (cahier §19).
+ * Couleurs : provisoires, à remplacer par les couleurs exactes du logo (Q-03, à confirmer).
+ * Contrastes du texte sur fond blanc vérifiés au niveau AA (contrôle T-17 en phase 5).
+ */
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: #eef3f9;
+    --color-brand-100: #d9e4f1;
+    --color-brand-600: #2a5583;
+    --color-brand-700: #1f3a5f;   /* principale, provisoire */
+    --color-brand-900: #14263f;
+
+    --color-ink: #1c2430;         /* texte principal */
+    --color-muted: #4a5565;       /* texte secondaire, AA sur blanc */
+    --color-line: #d6dce5;
+    --color-surface: #f7f9fb;
+    --color-danger: #a4262c;
+    --color-success: #1e6b3a;
+
+    --text-base: 1rem;            /* 16 px minimum (cahier §19) */
+    --spacing-page: 1.25rem;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-white text-ink font-sans text-base leading-relaxed antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand-600;
+    }
+}
+
+@layer components {
+    .btn-principal {
+        @apply inline-flex min-h-11 items-center justify-center rounded-md bg-brand-700 px-5 py-2.5 font-semibold text-white no-underline transition-colors hover:bg-brand-900;
+    }
+
+    .btn-secondaire {
+        @apply inline-flex min-h-11 items-center justify-center rounded-md border border-brand-700 bg-white px-5 py-2.5 font-semibold text-brand-700 no-underline transition-colors hover:bg-brand-50;
+    }
+}
