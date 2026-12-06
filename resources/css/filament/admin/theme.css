@@ -202,3 +202,58 @@ body:has(.fi-simple-page) {
     color: #ffffff;
     font-weight: 600;
 }
+
+/* Pagination des tableaux : Précédent / numéros / Suivant d'un côté, « par page » de l'autre, sans rien écraser. */
+.fi-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+}
+
+.fi-pagination-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fi-pagination-items {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.fi-pagination-items > li {
+    flex-shrink: 0;
+}
+
+.fi-pagination-previous-btn,
+.fi-pagination-next-btn {
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+.fi-pagination-item-btn {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    border-radius: 0.5rem;
+}
+
+/* Numéro de la page active : le libellé hérite du blanc du bouton. */
+.fi-pagination-item.fi-active .fi-pagination-item-label {
+    color: #ffffff;
+}
+
+/* Le sélecteur « par page » ne doit jamais être écrasé par la navigation. */
+.fi-pagination-records-per-page-select-ctn,
+.fi-pagination-overview {
+    flex-shrink: 0;
+}
+
+/* Sélecteur « par page » toujours visible, quelle que soit la largeur de l'écran. */
+.fi-pagination-records-per-page-select {
+    display: inline-flex;
+    align-items: center;
+}

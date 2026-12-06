@@ -18,6 +18,7 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
@@ -39,9 +40,9 @@ class CommandeResource extends Resource
 
     protected static ?string $navigationLabel = 'Commandes';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Activité';
+    protected static string|\UnitEnum|null $navigationGroup = 'Activité';
 
-    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedShoppingBag;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingBag;
 
     protected static ?int $navigationSort = 1;
 
@@ -151,7 +152,7 @@ class CommandeResource extends Resource
                 ViewAction::make()->label('Voir'),
             ])
             ->defaultSort('created_at', 'desc')
-            ->paginated([25, 50, 100]);
+            ->paginated([10, 25, 50]);
     }
 
     public static function getPages(): array
