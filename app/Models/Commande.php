@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+// Commande (cahier §10, RM-01, DO-03). Jamais supprimée physiquement (TB-02).
+class Commande extends Model
+{
+    use SoftDeletes;
+
+    public const STATUT_NOUVELLE = 'nouvelle';
+
+    protected $fillable = [
+        'numero', 'jeton_demande', 'service_id', 'format', 'description', 'nom', 'telephone',
+        'pays', 'email', 'statut', 'a_relancer', 'montant_fcfa', 'consentement_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'a_relancer' => 'boolean',
+            'consentement_at' => 'datetime',
+            'date_confirmation' => 'datetime',
+            'date_livraison' => 'datetime',
+            'anonymisee_at' => 'datetime',
+        ];
+    }
+
+    public function service(): BelongsTo
+    {
+        return $this->belongsTo(Service::class);
+    }
+
+    public function historique(): HasMany
+    {
+        return $this->hasMany(HistoriqueStatut::class)->oldest('id');
+    }
+
+    /**
+     * Prochain numéro KDS-AAAA-NNNN (remise à zéro chaque année, jamais réutilisé).
+     * À appeler dans une transaction : la ligne du dernier numéro est verrouillée.
+     */
+    public static function prochainNumero(): string
+    {
+        $prefixe = 'KDS-'.now()->year.'-';
+
+        $dernier = static::withTrashed()
+            ->where('numero', 'like', $prefixe.'%')
+            ->lockForUpdate()
+            ->orderByDesc('numero')
+            ->value('numero');
+
+        $suivant = $dernier ? (int) substr($dernier, strlen($prefixe)) + 1 : 1;
+
+        return $prefixe.str_pad((string) $suivant, 4, '0', STR_PAD_LEFT);
+    }
+}

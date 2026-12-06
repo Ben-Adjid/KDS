@@ -84,3 +84,14 @@ Le cahier n'a pas été modifié. Les points de la section 25 du cahier sont rep
 | Q-45 | Environnement local | PHP 8.5.7 et Composer sont installés ; MySQL n'est pas détecté. Proposition : installer MySQL localement en phase 1 ; SQLite pour les tests automatisés. |
 | Q-46 | Tests nécessitant un environnement en ligne | T-11 (partage Facebook) et T-14 (restauration sur environnement séparé) ne peuvent pas être complets en local. Ils seront marqués « à exécuter en ligne » dans le rapport de recette. |
 | Q-50 | Visuel de remplacement | Pas de photo de la fondatrice ni de réalisation : aucune image d'archive générique (§19). Seuls des emplacements étiquetés seront utilisés. |
+
+## F. Phase 3 : décisions prises et points à valider
+
+| N° | Sujet | Constat et décision appliquée |
+|---|---|---|
+| Q-55 | Table des demandes de contact | Le formulaire de contact (§4.3) enregistre dans `demandes_contact`, table absente de la liste d'entités du cahier (§10). Décision : la table est créée (V1, pas V2). Écart à valider par la cliente. |
+| Q-56 | Notification des demandes de contact | Aucun e-mail n'est envoyé pour un message de contact en phase 3. Les messages seront consultables dans l'administration en phase 4. Question : faut-il aussi un e-mail à la cliente pour chaque message ? |
+| Q-57 | Lignes de commande à la création | Les lignes (`lignes_commande`) ne sont pas créées à la demande, car le prix est figé au passage en « En vérification » (RT-01) et le prix non connu n'est pas enregistré. DO-01 (au moins une ligne) sera contrôlé en phase 4 au changement de statut. |
+| Q-58 | Nom et prénom | Lettres, espaces et tirets seulement (cahier §7.1). Un apostrophe (ex. « N'Djamena » dans un nom) est refusé. Question : faut-il autoriser l'apostrophe ? |
+| Q-59 | Brouillon hors ligne | Le brouillon du formulaire dans le navigateur (Q-07) n'est pas encore implémenté. Protection en place : jeton unique par formulaire, un double envoi ne crée pas deux commandes. |
+| Q-60 | Limite de débit | 5 demandes par heure et par adresse (Q-49) pour la commande et le contact. Réponse en français, sans perte de la saisie. Question : la limite de 5 est-elle acceptable ? |

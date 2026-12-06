@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CommandeController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PagesPubliquesController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +17,12 @@ Route::controller(PagesPubliquesController::class)->group(function () {
     Route::get('/a-propos', 'aPropos')->name('a-propos');
     Route::get('/contact', 'contact')->name('contact');
 });
+
+// Commande et contact (phase 3). Limitation de débit : Q-49 (5 par heure et par adresse).
+Route::get('/commander', [CommandeController::class, 'create'])->name('commander');
+Route::post('/commander', [CommandeController::class, 'store'])->middleware('throttle:commande')->name('commander.store');
+Route::get('/merci', [CommandeController::class, 'merci'])->name('merci');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact')->name('contact.store');
 
 Route::view('/mentions-legales', 'pages.mentions-legales')->name('mentions-legales');
 Route::view('/confidentialite', 'pages.confidentialite')->name('confidentialite');
