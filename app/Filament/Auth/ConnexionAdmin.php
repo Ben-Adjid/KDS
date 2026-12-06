@@ -7,11 +7,22 @@ use App\Models\User;
 use Filament\Auth\Http\Responses\Contracts\LoginResponse;
 use Filament\Auth\Pages\Login;
 use Filament\Notifications\Notification;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Validation\ValidationException;
 
 // Connexion de l'administration : blocage de 15 minutes après cinq échecs (cahier §9, T-13).
 class ConnexionAdmin extends Login
 {
+    public function getHeading(): string|Htmlable
+    {
+        return 'Espace administration';
+    }
+
+    public function getSubHeading(): string|Htmlable|null
+    {
+        return 'Connectez-vous pour gérer les demandes, les contenus et les paramètres du site.';
+    }
+
     public function authenticate(): ?LoginResponse
     {
         $utilisateur = User::withTrashed()

@@ -43,3 +43,74 @@
 .fi-wi-stats-overview-stat-value {
     color: #1f3a5f;
 }
+
+/* Page de connexion : fond dégradé de la marque, carte avec filet supérieur, marque centrée. */
+body:has(.fi-simple-page) {
+    background: linear-gradient(160deg, #eef3f9 0%, #ffffff 55%, #eef3f9 100%);
+    min-height: 100vh;
+}
+
+.fi-simple-page {
+    padding-block: 2.5rem;
+}
+
+.fi-simple-main {
+    border-top: 4px solid #1f3a5f;
+    padding: 2rem 2rem 2.25rem;
+    max-width: 26rem;
+}
+
+.fi-simple-header {
+    text-align: center;
+    gap: 0.5rem;
+}
+
+.fi-simple-header-heading {
+    color: #14263f;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.fi-simple-header-subheading {
+    color: #4a5565;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.fi-connexion-marque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.fi-connexion-repere {
+    display: inline-flex;
+    height: 3.25rem;
+    width: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.875rem;
+    background: #1f3a5f;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 16px rgb(31 58 95 / 0.25);
+}
+
+.fi-connexion-logo {
+    height: 3.5rem;
+    width: auto;
+    max-width: 12rem;
+    object-fit: contain;
+}
+
+.fi-connexion-nom {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4a5565;
+}
