@@ -10,7 +10,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -36,8 +35,21 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             ->unsavedChangesAlerts()
             // Couleur principale provisoire, à remplacer par la couleur du logo (Q-03, à confirmer).
+            // Gamme de bleu nuit issue de la couleur du site (#1F3A5F au niveau 600), au lieu du bleu par défaut.
             ->colors([
-                'primary' => Color::hex('#1F3A5F'),
+                'primary' => [
+                    50 => '#eef3f9',
+                    100 => '#d9e4f1',
+                    200 => '#b3c7de',
+                    300 => '#88a8c9',
+                    400 => '#5f88b3',
+                    500 => '#3d6a98',
+                    600 => '#1f3a5f',
+                    700 => '#1a3252',
+                    800 => '#14263f',
+                    900 => '#0f1d31',
+                    950 => '#0a1424',
+                ],
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

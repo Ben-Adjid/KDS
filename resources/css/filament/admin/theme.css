@@ -1,5 +1,45 @@
-/* Thème de l'administration : socle Filament, avec les vues du projet compilées par Tailwind. */
+/* Thème de l'administration : socle Filament, aux couleurs et à la police du site public. */
+@import '@fontsource-variable/inter';
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
 
 @source '../../../../app/Filament';
 @source '../../../../resources/views/filament';
+
+@theme {
+    --font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Titres de page dans la couleur de marque, avec un peu plus de rythme. */
+.fi-header-heading {
+    color: #14263f;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* Cartes et sections : coins plus doux, bordure discrète, ombre légère. */
+.fi-section,
+.fi-wi-stats-overview-stat {
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgb(20 38 63 / 0.06);
+}
+
+/* Barre latérale : fond légèrement teinté pour la distinguer du contenu. */
+.fi-sidebar {
+    background-color: #f7f9fb;
+}
+
+/* Barre supérieure : fond blanc, filet de séparation net. */
+.fi-topbar > nav {
+    border-bottom: 1px solid #d6dce5;
+}
+
+/* Page de connexion : carte centrée, titre dans la couleur de marque. */
+.fi-simple-main {
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgb(20 38 63 / 0.10);
+}
+
+/* Chiffres clés : valeurs dans la couleur de marque. */
+.fi-wi-stats-overview-stat-value {
+    color: #1f3a5f;
+}
