@@ -33,9 +33,13 @@
     <section class="bg-surface py-12" aria-labelledby="fondatrice">
         <div class="mx-auto grid max-w-6xl items-center gap-8 px-[var(--spacing-page)] md:grid-cols-5">
             <div class="md:col-span-2">
-                <div class="mx-auto flex aspect-square max-w-xs items-center justify-center rounded-xl border border-dashed border-line bg-white p-6 text-center">
-                    {!! a_fournir('PHOTO : À FOURNIR') !!}
-                </div>
+                @if ($photo = parametre_image('photo_fondatrice'))
+                    <img src="{{ $photo }}" alt="Photo de la fondatrice de Koubra Digital Service" class="mx-auto aspect-square w-full max-w-xs rounded-xl border border-line object-cover shadow-sm">
+                @else
+                    <div class="mx-auto flex aspect-square max-w-xs items-center justify-center rounded-xl border border-dashed border-line bg-white p-6 text-center">
+                        {!! a_fournir('PHOTO : À FOURNIR') !!}
+                    </div>
+                @endif
             </div>
             <div class="md:col-span-3">
                 <h2 id="fondatrice" class="titre-section">La fondatrice</h2>

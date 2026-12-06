@@ -6,6 +6,7 @@ use App\Filament\Resources\Realisations\Pages\CreateRealisation;
 use App\Filament\Resources\Realisations\Pages\EditRealisation;
 use App\Filament\Resources\Realisations\Pages\ListRealisations;
 use App\Models\Realisation;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
@@ -65,7 +66,18 @@ class RealisationResource extends Resource
                 IconColumn::make('publiee')->label('Publiée')->boolean(),
                 IconColumn::make('accord_at')->label('Accord')->boolean(),
             ])
-            ->recordActions([EditAction::make()->label('Modifier')])
+            ->recordActions([
+                EditAction::make()->label('Modifier'),
+                DeleteAction::make()
+                    ->label('Supprimer')
+                    ->color('danger')
+                    ->requiresConfirmation()
+                    ->modalHeading('Supprimer cette réalisation ?')
+                    ->modalDescription('Elle disparaît du site et de la liste. Les données sont conservées, sans être affichées.')
+                    ->modalSubmitActionLabel('Oui, supprimer')
+                    ->modalCancelActionLabel('Annuler')
+                    ->successNotificationTitle('Réalisation supprimée'),
+            ])
             ->defaultSort('ordre');
     }
 

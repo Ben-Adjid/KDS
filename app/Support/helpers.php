@@ -2,6 +2,7 @@
 
 use App\Models\Contenu;
 use App\Models\Parametre;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
 
 // Contenu éditable d'une clé. Si le texte n'a pas encore été fourni par la cliente,
@@ -28,6 +29,18 @@ if (! function_exists('lien_whatsapp')) {
         }
 
         return 'https://wa.me/'.$numero.($message ? '?text='.rawurlencode($message) : '');
+    }
+}
+
+// URL publique d'une image téléversée (logo, photo) ; null si rien n'est envoyé ou si le fichier manque.
+if (! function_exists('parametre_image')) {
+    function parametre_image(string $cle): ?string
+    {
+        $chemin = Parametre::valeur($cle);
+
+        return $chemin && Storage::disk('public')->exists($chemin)
+            ? Storage::disk('public')->url($chemin)
+            : null;
     }
 }
 

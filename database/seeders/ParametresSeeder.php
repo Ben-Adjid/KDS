@@ -25,5 +25,10 @@ class ParametresSeeder extends Seeder
         foreach ($parametres as $cle => $valeur) {
             Parametre::updateOrCreate(['cle' => $cle], ['valeur' => $valeur]);
         }
+
+        // Images : créées vides, sans écraser une image déjà téléversée.
+        foreach (['logo', 'photo_fondatrice'] as $cle) {
+            Parametre::firstOrCreate(['cle' => $cle], ['valeur' => null]);
+        }
     }
 }

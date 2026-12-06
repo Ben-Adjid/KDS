@@ -6,6 +6,7 @@ use App\Filament\Resources\Temoignages\Pages\CreateTemoignage;
 use App\Filament\Resources\Temoignages\Pages\EditTemoignage;
 use App\Filament\Resources\Temoignages\Pages\ListTemoignages;
 use App\Models\Temoignage;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
@@ -61,7 +62,18 @@ class TemoignageResource extends Resource
                 IconColumn::make('publie')->label('Publié')->boolean(),
                 IconColumn::make('accord_at')->label('Accord')->boolean(),
             ])
-            ->recordActions([EditAction::make()->label('Modifier')]);
+            ->recordActions([
+                EditAction::make()->label('Modifier'),
+                DeleteAction::make()
+                    ->label('Supprimer')
+                    ->color('danger')
+                    ->requiresConfirmation()
+                    ->modalHeading('Supprimer ce témoignage ?')
+                    ->modalDescription('Il disparaît du site et de la liste. Les données sont conservées, sans être affichées.')
+                    ->modalSubmitActionLabel('Oui, supprimer')
+                    ->modalCancelActionLabel('Annuler')
+                    ->successNotificationTitle('Témoignage supprimé'),
+            ]);
     }
 
     public static function getPages(): array

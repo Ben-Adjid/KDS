@@ -58,7 +58,11 @@
 <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-[var(--spacing-page)] py-3">
         <a href="/" class="flex min-w-0 flex-1 items-center gap-2 text-sm font-bold leading-tight text-brand-700 no-underline sm:flex-none sm:text-lg">
-            <span aria-hidden="true" class="hidden h-7 w-7 shrink-0 rounded-md bg-brand-700 sm:inline-block"></span>
+            @if ($logo = parametre_image('logo'))
+                <img src="{{ $logo }}" alt="" class="hidden h-8 w-auto max-w-[3rem] shrink-0 object-contain sm:block">
+            @else
+                <span aria-hidden="true" class="hidden h-7 w-7 shrink-0 rounded-md bg-brand-700 sm:inline-block"></span>
+            @endif
             <span class="min-w-0">Koubra Digital Service</span>
         </a>
 
