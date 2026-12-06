@@ -50,7 +50,11 @@ class ContactResource extends Resource
                     ->modalSubmitActionLabel('Oui, marquer traité')
                     ->modalCancelActionLabel('Annuler')
                     ->successNotificationTitle('Message marqué comme traité')
-                    ->action(fn (DemandeContact $record) => $record->update(['traitee_at' => now()])),
+                    ->action(function (DemandeContact $record) {
+                        // Affectation directe : « traitee_at » n'est pas une donnée saisissable (mass assignment).
+                        $record->traitee_at = now();
+                        $record->save();
+                    }),
             ])
             ->defaultSort('created_at', 'desc');
     }

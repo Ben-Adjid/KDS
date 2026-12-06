@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Contacts\Pages\ListContacts;
 use App\Filament\Resources\Parametres\Pages\EditParametre;
 use App\Filament\Resources\Realisations\Pages\ListRealisations;
 use App\Filament\Resources\Temoignages\Pages\ListTemoignages;
+use App\Models\DemandeContact;
 use App\Models\Parametre;
 use App\Models\Realisation;
 use App\Models\Temoignage;
@@ -83,6 +85,20 @@ class IdentiteEtSuppressionTest extends TestCase
         $this->assertNotNull($chemin);
         Storage::disk('public')->assertExists($chemin);
         $this->get('/')->assertSee($chemin, false);
+    }
+
+    public function test_marquer_un_message_de_contact_traite_l_enregistre(): void
+    {
+        $message = DemandeContact::create([
+            'nom' => 'Message test', 'message' => 'Message à marquer traité.', 'consentement_at' => now(),
+        ]);
+
+        Livewire::actingAs($this->admin())
+            ->test(ListContacts::class)
+            ->callTableAction('marquerTraitee', $message)
+            ->callMountedAction();
+
+        $this->assertNotNull($message->fresh()->traitee_at);
     }
 
     public function test_supprimer_un_temoignage_depuis_la_liste(): void
