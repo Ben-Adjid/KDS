@@ -7,6 +7,7 @@ use App\Models\Service;
 use App\Models\Temoignage;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 // Phase 2 : pages publiques (cahier §5 ; V1-01, V1-12, V1-13, V1-21, V1-22 partiel, T-01, T-10).
@@ -107,7 +108,11 @@ class PagesPubliquesTest extends TestCase
 
     public function test_une_realisation_non_publiee_ou_sans_accord_reste_masquee(): void
     {
-        Realisation::create(['titre' => 'Sans accord', 'type' => 'cv', 'anonymisee' => true, 'publiee' => true, 'accord_at' => null]);
+        // Données invalides insérées directement : le modèle refuse désormais cette publication (TB-03).
+        DB::table('realisations')->insert([
+            'titre' => 'Sans accord', 'type' => 'cv', 'anonymisee' => true, 'publiee' => true, 'accord_at' => null,
+            'ordre' => 0, 'created_at' => now(), 'updated_at' => now(),
+        ]);
         Realisation::create(['titre' => 'Non publiee', 'type' => 'cv', 'anonymisee' => true, 'publiee' => false, 'accord_at' => now()]);
 
         $this->get('/realisations')->assertDontSee('Sans accord')->assertDontSee('Non publiee')->assertSee('Des exemples arrivent bientôt.');
@@ -130,7 +135,11 @@ class PagesPubliquesTest extends TestCase
         $this->get('/temoignages')->assertSee('Témoignages bientôt disponibles.');
 
         Temoignage::create(['prenom' => 'Brouillon', 'texte' => 'Texte non validé.', 'publie' => false]);
-        Temoignage::create(['prenom' => 'Sans accord', 'texte' => 'Texte sans accord.', 'publie' => true, 'accord_at' => null]);
+        // Donnée invalide insérée directement : le modèle refuse désormais cette publication (TB-03).
+        DB::table('temoignages')->insert([
+            'prenom' => 'Sans accord', 'texte' => 'Texte sans accord.', 'publie' => true, 'accord_at' => null,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
 
         $this->get('/temoignages')->assertDontSee('Brouillon')->assertDontSee('Sans accord');
         $this->get('/')->assertDontSee('Texte non validé.');

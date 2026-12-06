@@ -2,14 +2,28 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Journalise;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Validation\ValidationException;
 
 // Témoignage (§5.6). Publié seulement avec accord écrit (TB-03) ; masquable à tout moment (TB-03, V1-13).
 class Temoignage extends Model
 {
-    use SoftDeletes;
+    use Journalise, SoftDeletes;
+
+    protected static function booted(): void
+    {
+        // TB-03 : aucune publication sans accord écrit.
+        static::saving(function (Temoignage $temoignage) {
+            if ($temoignage->publie && ! $temoignage->accord_at) {
+                throw ValidationException::withMessages([
+                    'publie' => 'Publication impossible sans accord écrit.',
+                ]);
+            }
+        });
+    }
 
     protected $table = 'temoignages';
 

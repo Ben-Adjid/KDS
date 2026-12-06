@@ -13,9 +13,7 @@ class NouvelleDemandeClient extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public Commande $commande)
-    {
-    }
+    public function __construct(public Commande $commande) {}
 
     public function envelope(): Envelope
     {

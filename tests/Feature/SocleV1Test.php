@@ -11,8 +11,8 @@ use App\Support\Montant;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
-use LogicException;
 use Livewire\Livewire;
+use LogicException;
 use Tests\TestCase;
 
 // Phase 1 : socle, administration vide, seeders (cahier §9, §6, §10 ; T-12, T-13).

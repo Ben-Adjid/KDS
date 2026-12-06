@@ -17,6 +17,7 @@ class Commande extends Model
     protected $fillable = [
         'numero', 'jeton_demande', 'service_id', 'format', 'description', 'nom', 'telephone',
         'pays', 'email', 'statut', 'a_relancer', 'montant_fcfa', 'consentement_at',
+        'date_confirmation', 'date_livraison', 'note_interne', 'anonymisee_at',
     ];
 
     protected function casts(): array
@@ -33,6 +34,11 @@ class Commande extends Model
     public function service(): BelongsTo
     {
         return $this->belongsTo(Service::class);
+    }
+
+    public function corrections(): HasMany
+    {
+        return $this->hasMany(Correction::class)->oldest('id');
     }
 
     public function historique(): HasMany

@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Filament\Resources\Contacts;
+
+use App\Filament\Resources\Contacts\Pages\ListContacts;
+use App\Models\DemandeContact;
+use Filament\Actions\Action;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
+
+// Messages du formulaire de contact (Q-56) : consultation et marquage « traité ».
+class ContactResource extends Resource
+{
+    protected static ?string $model = DemandeContact::class;
+
+    protected static ?string $modelLabel = 'message de contact';
+
+    protected static ?string $pluralModelLabel = 'messages de contact';
+
+    protected static ?string $navigationLabel = 'Messages de contact';
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema;
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('created_at')->label('Reçu le')->dateTime('d/m/Y H:i')->sortable(),
+                TextColumn::make('nom')->searchable(),
+                TextColumn::make('email')->label('E-mail')->placeholder('—'),
+                TextColumn::make('telephone')->label('Téléphone')->placeholder('—'),
+                TextColumn::make('message')->limit(80),
+                TextColumn::make('traitee_at')->label('Traité le')->dateTime('d/m/Y H:i')->placeholder('À traiter'),
+            ])
+            ->recordActions([
+                Action::make('marquerTraitee')
+                    ->label('Marquer traité')
+                    ->visible(fn (DemandeContact $record) => $record->traitee_at === null)
+                    ->action(fn (DemandeContact $record) => $record->update(['traitee_at' => now()])),
+            ])
+            ->defaultSort('created_at', 'desc');
+    }
+
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function getPages(): array
+    {
+        return ['index' => ListContacts::route('/')];
+    }
+}

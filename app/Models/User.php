@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Journalise;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
@@ -18,7 +19,12 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, SoftDeletes;
+    use HasFactory, Journalise, Notifiable, SoftDeletes;
+
+    protected function journalExclus(): array
+    {
+        return ['password', 'remember_token', 'tentatives_echouees', 'bloque_jusqu_a', 'derniere_connexion'];
+    }
 
     // Cahier §9 : cinq tentatives erronées, puis blocage de 15 minutes.
     public const TENTATIVES_MAXIMUM = 5;

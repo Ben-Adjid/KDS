@@ -2,16 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Jobs\NotifierClienteDemande;
 use App\Mail\ConfirmationCandidat;
 use App\Mail\NouvelleDemandeClient;
 use App\Models\Commande;
 use App\Models\DemandeContact;
 use App\Models\HistoriqueStatut;
 use App\Models\Service;
-use App\Jobs\NotifierClienteDemande;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use LogicException;
 use RuntimeException;
 use Tests\TestCase;
@@ -141,8 +142,8 @@ class CommandeTest extends TestCase
     {
         Mail::fake();
 
-        $this->post(route('commander.store'), $this->donneesValides(['jeton' => (string) \Illuminate\Support\Str::uuid()]));
-        $this->post(route('commander.store'), $this->donneesValides(['jeton' => (string) \Illuminate\Support\Str::uuid()]));
+        $this->post(route('commander.store'), $this->donneesValides(['jeton' => (string) Str::uuid()]));
+        $this->post(route('commander.store'), $this->donneesValides(['jeton' => (string) Str::uuid()]));
 
         $annee = now()->year;
         $this->assertDatabaseHas('commandes', ['numero' => "KDS-{$annee}-0001"]);
@@ -150,7 +151,7 @@ class CommandeTest extends TestCase
 
         // Un numéro annulé (supprimé logiquement) n'est jamais réutilisé.
         Commande::where('numero', "KDS-{$annee}-0002")->delete();
-        $this->post(route('commander.store'), $this->donneesValides(['jeton' => (string) \Illuminate\Support\Str::uuid()]));
+        $this->post(route('commander.store'), $this->donneesValides(['jeton' => (string) Str::uuid()]));
 
         $this->assertDatabaseHas('commandes', ['numero' => "KDS-{$annee}-0003"]);
     }

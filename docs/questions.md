@@ -95,3 +95,15 @@ Le cahier n'a pas été modifié. Les points de la section 25 du cahier sont rep
 | Q-58 | Nom et prénom | Lettres, espaces et tirets seulement (cahier §7.1). Un apostrophe (ex. « N'Djamena » dans un nom) est refusé. Question : faut-il autoriser l'apostrophe ? |
 | Q-59 | Brouillon hors ligne | Le brouillon du formulaire dans le navigateur (Q-07) n'est pas encore implémenté. Protection en place : jeton unique par formulaire, un double envoi ne crée pas deux commandes. |
 | Q-60 | Limite de débit | 5 demandes par heure et par adresse (Q-49) pour la commande et le contact. Réponse en français, sans perte de la saisie. Question : la limite de 5 est-elle acceptable ? |
+
+## G. Phase 4 : décisions prises et points à valider
+
+| N° | Sujet | Constat et décision appliquée |
+|---|---|---|
+| Q-61 | Annulation après « En traitement » | Le tableau du §8 autorise « En traitement → Annulée » avec motif obligatoire. La retenue prévue par AN-02 n'est pas calculée (aucun montant de retenue défini). Question : quelle retenue appliquer ? |
+| Q-62 | Passage à « Livrée » | Aucun fichier n'est joint en V1 (documents en V2). Le passage à « Livrée » enregistre la date de livraison à l'instant du changement. Question : faut-il une confirmation de l'envoi du fichier final ? |
+| Q-63 | Correction au-delà de l'incluse | La demande est enregistrée avec « incluse = non », sans changement de statut ni tarif. Le tarif (CO-04) et l'accord écrit restent à traiter à la main. |
+| Q-64 | Lignes de commande (DO-01) | Non implémentées (voir Q-57). Le montant est un seul champ, figé au passage en vérification. |
+| Q-65 | Sauvegarde quotidienne (V1-20, T-14) | Non implémentée dans cette phase : elle dépend de l'hébergement (Q-02). À traiter en phase 5 ou 6. |
+| Q-66 | Planification | `routes/console.php` déclare les tâches quotidiennes (00 h 20 à 00 h 30). Elles ne tourneront qu'avec le planificateur de l'hébergement (`schedule:run` chaque minute). |
+| Q-67 | Clients | La page regroupe les commandes par téléphone, sans compte (cahier §9). Aucune fiche détaillée en V1. |

@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use App\Models\Service;
 use App\Support\Pays;
-use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Validation\Rule;
@@ -83,7 +83,7 @@ class DemandeCommandeRequest extends FormRequest
     /**
      * Un champ anti-spam rempli : la demande est rejetée sans message et rien n'est enregistré.
      */
-    protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator): void
+    protected function failedValidation(Validator $validator): void
     {
         if ($this->filled('site_web')) {
             throw new HttpResponseException(redirect()->route('commander'));

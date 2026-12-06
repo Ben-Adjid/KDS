@@ -23,9 +23,7 @@ class ConfirmerDemandeCandidat implements ShouldQueue
     /** @var array<int, int> */
     public array $backoff = [60, 300, 900];
 
-    public function __construct(public int $commandeId)
-    {
-    }
+    public function __construct(public int $commandeId) {}
 
     public function handle(): void
     {

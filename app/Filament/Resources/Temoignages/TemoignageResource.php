@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Filament\Resources\Temoignages;
+
+use App\Filament\Resources\Temoignages\Pages\CreateTemoignage;
+use App\Filament\Resources\Temoignages\Pages\EditTemoignage;
+use App\Filament\Resources\Temoignages\Pages\ListTemoignages;
+use App\Models\Temoignage;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+
+// Témoignages (V1-13, TB-03, TB-05). Un témoignage masqué disparaît du site immédiatement.
+class TemoignageResource extends Resource
+{
+    protected static ?string $model = Temoignage::class;
+
+    protected static ?string $modelLabel = 'témoignage';
+
+    protected static ?string $pluralModelLabel = 'témoignages';
+
+    protected static ?string $navigationLabel = 'Témoignages';
+
+    public static function form(Schema $schema): Schema
+    {
+        return $schema->components([
+            Section::make('Témoignage')->columns(2)->schema([
+                TextInput::make('prenom')->label('Prénom')->required()->maxLength(60),
+                TextInput::make('ville')->maxLength(80),
+                Select::make('type_service')->label('Service')->options([
+                    'cv' => 'CV', 'lettre' => 'Lettre de motivation', 'stage_emploi' => 'Demande d\'emploi ou de stage',
+                    'administrative' => 'Lettre administrative', 'amelioration' => 'Amélioration de CV',
+                ]),
+                TextInput::make('note')->numeric()->integer()->minValue(1)->maxValue(5),
+                Textarea::make('texte')->required()->rows(4)->columnSpanFull(),
+            ]),
+            Section::make('Publication (TB-03)')->columns(2)->schema([
+                DateTimePicker::make('accord_at')->label('Accord écrit reçu le'),
+                Toggle::make('publie')->label('Publié sur le site'),
+            ]),
+        ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('prenom')->searchable(),
+                TextColumn::make('ville'),
+                IconColumn::make('publie')->label('Publié')->boolean(),
+                IconColumn::make('accord_at')->label('Accord')->boolean(),
+            ])
+            ->recordActions([EditAction::make()->label('Modifier')]);
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListTemoignages::route('/'),
+            'create' => CreateTemoignage::route('/create'),
+            'edit' => EditTemoignage::route('/{record}/edit'),
+        ];
+    }
+}

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Journalise;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 // Une offre du catalogue : un service ou un pack (cahier §6).
 class Service extends Model
 {
-    use SoftDeletes;
+    use Journalise, SoftDeletes;
 
     protected $fillable = [
         'nom', 'slug', 'description', 'promesse', 'resume', 'prix_fcfa', 'delai_min_h', 'delai_max_h',

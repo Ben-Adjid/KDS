@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Contenu;
+use App\Models\Parametre;
 use Illuminate\Support\HtmlString;
 
 // Contenu éditable d'une clé. Si le texte n'a pas encore été fourni par la cliente,
@@ -20,7 +21,7 @@ if (! function_exists('texte')) {
 if (! function_exists('lien_whatsapp')) {
     function lien_whatsapp(?string $message = null): ?string
     {
-        $numero = preg_replace('/\D/', '', (string) \App\Models\Parametre::valeur('whatsapp_numero', ''));
+        $numero = preg_replace('/\D/', '', (string) Parametre::valeur('whatsapp_numero', ''));
 
         if ($numero === '') {
             return null;

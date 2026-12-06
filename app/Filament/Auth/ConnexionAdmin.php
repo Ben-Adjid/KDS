@@ -4,6 +4,7 @@ namespace App\Filament\Auth;
 
 use App\Models\JournalEntree;
 use App\Models\User;
+use Filament\Auth\Http\Responses\Contracts\LoginResponse;
 use Filament\Auth\Pages\Login;
 use Filament\Notifications\Notification;
 use Illuminate\Validation\ValidationException;
@@ -11,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 // Connexion de l'administration : blocage de 15 minutes après cinq échecs (cahier §9, T-13).
 class ConnexionAdmin extends Login
 {
-    public function authenticate(): ?\Filament\Auth\Http\Responses\Contracts\LoginResponse
+    public function authenticate(): ?LoginResponse
     {
         $utilisateur = User::withTrashed()
             ->where('email', $this->form->getState()['email'] ?? '')

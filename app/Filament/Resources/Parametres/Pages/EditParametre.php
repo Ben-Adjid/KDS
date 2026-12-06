@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Filament\Resources\Parametres\Pages;
+
+use App\Filament\Resources\Parametres\ParametreResource;
+use Filament\Resources\Pages\EditRecord;
+
+class EditParametre extends EditRecord
+{
+    protected static string $resource = ParametreResource::class;
+}

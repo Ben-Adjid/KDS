@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use LogicException;
 
 // Journal d'activité (TB-05, V1-17). Ajout seul : aucune modification ni suppression.
@@ -33,6 +34,11 @@ class JournalEntree extends Model
             'avant' => $avant,
             'apres' => $apres,
         ]);
+    }
+
+    public function auteur(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'auteur_id');
     }
 
     protected static function booted(): void

@@ -30,4 +30,9 @@ class HistoriqueStatut extends Model
     {
         return $this->belongsTo(Commande::class);
     }
+
+    public function auteur(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'auteur_id');
+    }
 }
