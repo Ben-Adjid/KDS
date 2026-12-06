@@ -13,4 +13,19 @@ document.addEventListener('DOMContentLoaded', () => {
             menu.hidden = ouvert;
         });
     }
+
+    // Filtres des réalisations par type de document.
+    const filtres = document.querySelectorAll('[data-filtre]');
+
+    filtres.forEach((filtre) => {
+        filtre.addEventListener('click', () => {
+            const valeur = filtre.dataset.filtre;
+
+            filtres.forEach((autre) => autre.setAttribute('aria-pressed', String(autre === filtre)));
+
+            document.querySelectorAll('[data-type]').forEach((carte) => {
+                carte.hidden = valeur !== 'tous' && carte.dataset.type !== valeur;
+            });
+        });
+    });
 });

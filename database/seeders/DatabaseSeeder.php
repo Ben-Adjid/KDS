@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ServicesSeeder::class,
             ParametresSeeder::class,
+            ContenusSeeder::class,
         ]);
     }
 }

@@ -13,12 +13,12 @@ class ServicesSeeder extends Seeder
     public function run(): void
     {
         $offres = [
-            ['nom' => 'CV professionnel', 'slug' => 'cv-professionnel', 'prix' => 4000, 'corrections' => 1, 'ordre' => 1, 'pack' => false],
-            ['nom' => 'Lettre de motivation', 'slug' => 'lettre-motivation', 'prix' => 2000, 'corrections' => 1, 'ordre' => 2, 'pack' => false],
-            ['nom' => 'Pack CV et lettre', 'slug' => 'pack-cv-lettre', 'prix' => 5000, 'corrections' => 2, 'ordre' => 3, 'pack' => true],
-            ['nom' => "Demande d'emploi ou de stage", 'slug' => 'demande-stage-emploi', 'prix' => 2000, 'corrections' => 1, 'ordre' => 4, 'pack' => false],
-            ['nom' => 'Lettre administrative', 'slug' => 'lettre-administrative', 'prix' => 2500, 'corrections' => 1, 'ordre' => 5, 'pack' => false],
-            ['nom' => 'Amélioration de CV existant', 'slug' => 'amelioration-cv', 'prix' => 2000, 'corrections' => 1, 'ordre' => 6, 'pack' => false],
+            ['nom' => 'CV professionnel', 'slug' => 'cv-professionnel', 'prix' => 4000, 'corrections' => 1, 'ordre' => 1, 'pack' => false, 'resume' => 'Un CV, une correction incluse'],
+            ['nom' => 'Lettre de motivation', 'slug' => 'lettre-motivation', 'prix' => 2000, 'corrections' => 1, 'ordre' => 2, 'pack' => false, 'resume' => 'Une lettre personnalisée, une correction incluse'],
+            ['nom' => 'Pack CV et lettre', 'slug' => 'pack-cv-lettre', 'prix' => 5000, 'corrections' => 2, 'ordre' => 3, 'pack' => true, 'resume' => 'CV et lettre harmonisés, une correction par document'],
+            ['nom' => "Demande d'emploi ou de stage", 'slug' => 'demande-stage-emploi', 'prix' => 2000, 'corrections' => 1, 'ordre' => 4, 'pack' => false, 'resume' => 'Une lettre de candidature adaptée'],
+            ['nom' => 'Lettre administrative', 'slug' => 'lettre-administrative', 'prix' => 2500, 'corrections' => 1, 'ordre' => 5, 'pack' => false, 'resume' => 'Un courrier administratif rédigé'],
+            ['nom' => 'Amélioration de CV existant', 'slug' => 'amelioration-cv', 'prix' => 2000, 'corrections' => 1, 'ordre' => 6, 'pack' => false, 'resume' => 'Correction, réorganisation, présentation'],
         ];
 
         $services = [];
@@ -29,6 +29,7 @@ class ServicesSeeder extends Seeder
                 [
                     'nom' => $offre['nom'],
                     'promesse' => null,            // À FOURNIR
+                    'resume' => $offre['resume'],  // cahier §5.4
                     'description' => null,         // À FOURNIR
                     'prix_fcfa' => $offre['prix'],
                     'delai_min_h' => 24,           // délai indicatif §5.2

@@ -13,7 +13,7 @@ class Service extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'nom', 'slug', 'description', 'promesse', 'prix_fcfa', 'delai_min_h', 'delai_max_h',
+        'nom', 'slug', 'description', 'promesse', 'resume', 'prix_fcfa', 'delai_min_h', 'delai_max_h',
         'corrections_incluses', 'prix_correction_fcfa', 'formats', 'est_pack', 'actif', 'ordre',
     ];
 
@@ -37,5 +37,21 @@ class Service extends Model
     public function composants(): BelongsToMany
     {
         return $this->belongsToMany(self::class, 'pack_service', 'pack_id', 'service_id');
+    }
+
+    // Somme des services pris séparément (affichée barrée, seulement pour un pack, RT-02).
+    public function prixSepare(): int
+    {
+        return (int) $this->composants->sum('prix_fcfa');
+    }
+
+    // Économie affichée uniquement si elle est positive (RT-02, §5.4).
+    public function economie(): int
+    {
+        if (! $this->est_pack) {
+            return 0;
+        }
+
+        return max(0, $this->prixSepare() - $this->prix_fcfa);
     }
 }

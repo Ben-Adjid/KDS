@@ -1,0 +1,39 @@
+<?php
+
+use App\Models\Contenu;
+use Illuminate\Support\HtmlString;
+
+// Contenu éditable d'une clé. Si le texte n'a pas encore été fourni par la cliente,
+// un repère visible « À FOURNIR » est affiché (règle de la méthode : aucun texte inventé).
+if (! function_exists('texte')) {
+    function texte(string $cle): HtmlString
+    {
+        $valeur = Contenu::valeur($cle);
+
+        return $valeur !== null && $valeur !== ''
+            ? new HtmlString(nl2br(e($valeur)))
+            : a_fournir();
+    }
+}
+
+// Lien WhatsApp (wa.me) construit à partir du numéro du paramètre (V1-15).
+if (! function_exists('lien_whatsapp')) {
+    function lien_whatsapp(?string $message = null): ?string
+    {
+        $numero = preg_replace('/\D/', '', (string) \App\Models\Parametre::valeur('whatsapp_numero', ''));
+
+        if ($numero === '') {
+            return null;
+        }
+
+        return 'https://wa.me/'.$numero.($message ? '?text='.rawurlencode($message) : '');
+    }
+}
+
+// Repère visible d'un contenu manquant.
+if (! function_exists('a_fournir')) {
+    function a_fournir(string $libelle = 'À FOURNIR'): HtmlString
+    {
+        return new HtmlString('<mark class="rounded bg-amber-100 px-1.5 py-0.5 text-sm font-semibold text-amber-900">'.e($libelle).'</mark>');
+    }
+}

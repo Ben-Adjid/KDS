@@ -1,0 +1,45 @@
+@extends('layouts.public')
+
+@section('titre', 'Politique de confidentialité | Koubra Digital Service')
+@section('description', 'Données collectées, finalité, durée de conservation et droits des personnes concernées chez Koubra Digital Service.')
+
+@section('contenu')
+    <article class="mx-auto max-w-3xl px-[--spacing-page] py-12">
+        <p class="mb-6 rounded bg-amber-100 p-3 text-sm font-semibold text-amber-900">Texte provisoire : à valider par la cliente.</p>
+        <h1 class="text-3xl font-bold text-brand-900">Politique de confidentialité</h1>
+
+        <div class="mt-8 space-y-6">
+            <section aria-labelledby="donnees">
+                <h2 id="donnees" class="text-xl font-semibold">Données collectées</h2>
+                <p class="mt-2">Nom et prénom, numéro de téléphone WhatsApp, pays, service choisi, format souhaité, description de votre besoin, adresse e-mail (facultative) et date de votre accord.</p>
+            </section>
+
+            <section aria-labelledby="finalite">
+                <h2 id="finalite" class="text-xl font-semibold">Finalité</h2>
+                <p class="mt-2">Vos données servent uniquement à traiter votre demande, à la facturer, à la suivre et à répondre à vos questions. Elles ne sont pas utilisées à des fins commerciales sans votre accord.</p>
+            </section>
+
+            <section aria-labelledby="base">
+                <h2 id="base" class="text-xl font-semibold">Base légale</h2>
+                <p class="mt-2">Votre consentement, donné au moment de l'envoi du formulaire, et l'exécution de la commande.</p>
+            </section>
+
+            <section aria-labelledby="conservation">
+                <h2 id="conservation" class="text-xl font-semibold">Durée de conservation</h2>
+                <p class="mt-2">Les données de commande sont anonymisées 30 jours après la clôture de la commande : le numéro de commande et le montant sont conservés. {!! a_fournir('DURÉE À CONFIRMER') !!}</p>
+            </section>
+
+            <section aria-labelledby="droits">
+                <h2 id="droits" class="text-xl font-semibold">Vos droits</h2>
+                <p class="mt-2">Vous pouvez demander l'accès à vos données, leur rectification, leur suppression ou vous opposer à leur traitement, en écrivant à
+                    <a href="mailto:{{ \App\Models\Parametre::valeur('email_public') }}" class="break-all text-brand-700">{{ \App\Models\Parametre::valeur('email_public') }}</a>.
+                    Une réponse vous est donnée dans un délai de 30 jours.</p>
+            </section>
+
+            <section aria-labelledby="cookies">
+                <h2 id="cookies" class="text-xl font-semibold">Cookies</h2>
+                <p class="mt-2">Le site n'utilise aucun cookie publicitaire. Seuls les cookies strictement nécessaires (session, langue) sont utilisés.</p>
+            </section>
+        </div>
+    </article>
+@endsection
