@@ -6,7 +6,7 @@
 @section('contenu')
     {{-- Bandeau principal (§5.1, bloc 1) --}}
     <section class="bg-gradient-to-br from-brand-50 via-white to-brand-50">
-        <div class="mx-auto grid max-w-6xl gap-10 px-[var(--spacing-page)] py-16 md:grid-cols-2 md:items-center">
+        <div class="apparition mx-auto grid max-w-6xl gap-10 px-[var(--spacing-page)] py-16 md:grid-cols-2 md:items-center">
             <div>
                 <h1 class="text-3xl font-bold leading-tight tracking-tight text-brand-900 sm:text-4xl lg:text-5xl">{!! texte('accueil.titre') !!}</h1>
                 <p class="mt-5 text-lg text-muted">{!! texte('accueil.sous_titre') !!}</p>
@@ -16,7 +16,7 @@
                 </div>
             </div>
 
-            <aside class="carte" aria-labelledby="inclus-accueil">
+            <aside class="carte apparition-retard" aria-labelledby="inclus-accueil">
                 <h2 id="inclus-accueil" class="text-lg font-semibold text-brand-900">Ce que vous recevez</h2>
                 <ul class="mt-4 space-y-3">
                     @foreach (['Analyse de votre parcours', 'Rédaction et mise en forme', 'Une correction incluse, selon le service', 'Document livré en PDF ou en Word'] as $point)

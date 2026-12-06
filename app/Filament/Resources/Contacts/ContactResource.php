@@ -44,6 +44,12 @@ class ContactResource extends Resource
                 Action::make('marquerTraitee')
                     ->label('Marquer traité')
                     ->visible(fn (DemandeContact $record) => $record->traitee_at === null)
+                    ->requiresConfirmation()
+                    ->modalHeading('Marquer ce message comme traité ?')
+                    ->modalDescription('Le message sort de la liste des messages à traiter. Vous pourrez le retrouver dans la liste.')
+                    ->modalSubmitActionLabel('Oui, marquer traité')
+                    ->modalCancelActionLabel('Annuler')
+                    ->successNotificationTitle('Message marqué comme traité')
                     ->action(fn (DemandeContact $record) => $record->update(['traitee_at' => now()])),
             ])
             ->defaultSort('created_at', 'desc');
