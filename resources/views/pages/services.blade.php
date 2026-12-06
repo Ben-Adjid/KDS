@@ -4,13 +4,13 @@
 @section('description', 'Les six services de Koubra Digital Service : CV professionnel, lettre de motivation, pack CV et lettre, demande d\'emploi ou de stage, lettre administrative, amélioration de CV.')
 
 @section('contenu')
-    <section class="mx-auto max-w-6xl px-[--spacing-page] py-12">
-        <h1 class="text-3xl font-bold text-brand-900">Nos services</h1>
-        <p class="mt-3 max-w-2xl text-muted">Chaque service a un prix, un délai indicatif et une correction incluse.</p>
+    <x-page-entete titre="Nos services" surtitre="Catalogue" chapeau="Chaque service a un prix, un délai indicatif et une correction incluse." />
+
+    <section class="mx-auto max-w-6xl px-[var(--spacing-page)] py-12">
 
         <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @foreach ($services as $service)
-                <article class="flex flex-col rounded-lg border border-line bg-white p-6">
+                <article class="carte">
                     <h2 class="text-xl font-semibold">
                         <a href="{{ route('services.show', $service->slug) }}" class="text-brand-900 no-underline hover:underline">{{ $service->nom }}</a>
                     </h2>

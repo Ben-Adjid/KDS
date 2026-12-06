@@ -9,10 +9,10 @@
         $erreur = 'mt-1 text-sm font-semibold text-red-700';
     @endphp
 
-    <section class="mx-auto max-w-2xl px-[--spacing-page] py-12">
-        <h1 class="text-3xl font-bold text-brand-900">Commander</h1>
+    <x-page-entete titre="Commander" surtitre="Nouvelle demande" chapeau="Quelques informations suffisent pour lancer votre dossier." />
 
-        <p class="mt-4 rounded-md bg-surface p-4 text-base text-ink">
+    <section class="mx-auto max-w-2xl px-[var(--spacing-page)] py-12">
+        <p class="rounded-md border-l-4 border-brand-600 bg-surface p-4 text-base text-ink">
             Votre demande ne donne lieu à aucun paiement immédiat sur le site. Le tarif définitif vous est confirmé avant le début du travail.
         </p>
 

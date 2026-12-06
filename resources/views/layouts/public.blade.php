@@ -55,13 +55,18 @@
 
 <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Aller au contenu</a>
 
-<header class="border-b border-line bg-white">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-[--spacing-page] py-3">
-        <a href="/" class="text-base font-bold text-brand-700 no-underline sm:text-lg">Koubra Digital Service</a>
+<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-[var(--spacing-page)] py-3">
+        <a href="/" class="flex min-w-0 flex-1 items-center gap-2 text-sm font-bold leading-tight text-brand-700 no-underline sm:flex-none sm:text-lg">
+            <span aria-hidden="true" class="hidden h-7 w-7 shrink-0 rounded-md bg-brand-700 sm:inline-block"></span>
+            <span class="min-w-0">Koubra Digital Service</span>
+        </a>
 
-        <nav aria-label="Navigation principale" class="hidden items-center gap-5 lg:flex">
+        <nav aria-label="Navigation principale" class="hidden items-center gap-6 lg:flex">
             @foreach ($navigation as $lien)
-                <a href="{{ $lien['url'] }}" class="text-ink no-underline hover:text-brand-600">{{ $lien['libelle'] }}</a>
+                @php $actif = request()->is(ltrim($lien['url'], '/').'*'); @endphp
+                <a href="{{ $lien['url'] }}" @if ($actif) aria-current="page" @endif
+                   class="border-b-2 pb-0.5 text-sm font-medium no-underline transition-colors {{ $actif ? 'border-brand-700 text-brand-900' : 'border-transparent text-ink hover:border-brand-600 hover:text-brand-700' }}">{{ $lien['libelle'] }}</a>
             @endforeach
         </nav>
 
@@ -73,7 +78,7 @@
         </div>
     </div>
 
-    <nav id="menu-mobile" aria-label="Menu mobile" data-menu hidden class="border-t border-line px-[--spacing-page] py-3 lg:hidden">
+    <nav id="menu-mobile" aria-label="Menu mobile" data-menu hidden class="border-t border-line px-[var(--spacing-page)] py-3 lg:hidden">
         <ul class="flex flex-col gap-1">
             @foreach ($navigation as $lien)
                 <li><a href="{{ $lien['url'] }}" class="block min-h-11 py-2 text-ink no-underline">{{ $lien['libelle'] }}</a></li>
@@ -87,23 +92,23 @@
     @yield('contenu')
 </main>
 
-<footer class="mt-16 border-t border-line bg-surface">
-    <div class="mx-auto grid max-w-6xl gap-8 px-[--spacing-page] py-10 md:grid-cols-3">
+<footer class="mt-auto bg-brand-900 text-brand-100">
+    <div class="mx-auto grid max-w-6xl gap-10 px-[var(--spacing-page)] py-12 md:grid-cols-3">
         <div>
-            <p class="font-bold text-brand-700">Koubra Digital Service</p>
+            <p class="text-lg font-bold text-white">Koubra Digital Service</p>
             @if ($slogan)
-                <p class="mt-1 text-muted">{{ $slogan }}</p>
+                <p class="mt-2 text-brand-100">{{ $slogan }}</p>
             @endif
         </div>
 
         <div>
-            <p class="font-semibold">Contact</p>
-            <ul class="mt-2 space-y-1 text-muted">
+            <p class="font-semibold text-white">Contact</p>
+            <ul class="mt-3 space-y-2">
                 @if ($whatsappNumero)
-                    <li><a href="{{ $whatsappLien }}" class="text-brand-700">WhatsApp : {{ $whatsappNumero }}</a></li>
+                    <li><a href="{{ $whatsappLien }}" class="text-white underline-offset-4 hover:underline">WhatsApp : {{ $whatsappNumero }}</a></li>
                 @endif
                 @if ($emailPublic)
-                    <li><a href="mailto:{{ $emailPublic }}" class="text-brand-700 break-all">{{ $emailPublic }}</a></li>
+                    <li><a href="mailto:{{ $emailPublic }}" class="break-all text-white underline-offset-4 hover:underline">{{ $emailPublic }}</a></li>
                 @endif
                 @if ($horaires)
                     <li>{{ $horaires }}</li>
@@ -112,15 +117,15 @@
         </div>
 
         <div>
-            <p class="font-semibold">Informations légales</p>
-            <ul class="mt-2 space-y-1">
-                <li><a href="/mentions-legales" class="text-brand-700">Mentions légales</a></li>
-                <li><a href="/confidentialite" class="text-brand-700">Politique de confidentialité</a></li>
-                <li><a href="/conditions" class="text-brand-700">Conditions de service</a></li>
+            <p class="font-semibold text-white">Informations légales</p>
+            <ul class="mt-3 space-y-2">
+                <li><a href="/mentions-legales" class="text-white underline-offset-4 hover:underline">Mentions légales</a></li>
+                <li><a href="/confidentialite" class="text-white underline-offset-4 hover:underline">Politique de confidentialité</a></li>
+                <li><a href="/conditions" class="text-white underline-offset-4 hover:underline">Conditions de service</a></li>
             </ul>
         </div>
     </div>
-    <p class="border-t border-line px-[--spacing-page] py-4 text-center text-sm text-muted">
+    <p class="border-t border-brand-700 px-[var(--spacing-page)] py-5 text-center text-sm text-brand-100">
         © {{ now()->format('Y') }} Koubra Digital Service · en cours de formalisation
     </p>
 </footer>

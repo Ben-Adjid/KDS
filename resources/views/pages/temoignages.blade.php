@@ -4,15 +4,16 @@
 @section('description', 'Témoignages de clients de Koubra Digital Service, publiés avec leur accord écrit.')
 
 @section('contenu')
-    <section class="mx-auto max-w-4xl px-[--spacing-page] py-12">
-        <h1 class="text-3xl font-bold text-brand-900">Témoignages</h1>
+    <x-page-entete titre="Témoignages" surtitre="Clients" chapeau="Des avis publiés avec l'accord écrit de leurs auteurs." />
+
+    <section class="mx-auto max-w-4xl px-[var(--spacing-page)] py-12">
 
         @if ($temoignages->isEmpty())
             <p class="mt-6 rounded-lg bg-brand-50 p-6 text-lg">Témoignages bientôt disponibles.</p>
         @else
             <ul class="mt-8 space-y-6">
                 @foreach ($temoignages as $temoignage)
-                    <li class="rounded-lg border border-line bg-white p-6">
+                    <li class="carte">
                         <blockquote class="text-lg">« {{ $temoignage->texte }} »</blockquote>
                         <p class="mt-3 text-muted">
                             {{ $temoignage->prenom }}@if ($temoignage->ville), {{ $temoignage->ville }}@endif

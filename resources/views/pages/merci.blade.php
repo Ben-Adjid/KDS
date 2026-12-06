@@ -4,11 +4,11 @@
 @section('description', 'Votre demande est bien reçue. Conservez votre numéro de commande.')
 
 @section('contenu')
-    <section class="mx-auto max-w-2xl px-[--spacing-page] py-12">
-        <p class="text-sm font-semibold text-brand-600">Demande reçue</p>
-        <h1 class="mt-2 text-3xl font-bold text-brand-900">Merci, votre demande est bien enregistrée.</h1>
+    <x-page-entete titre="Merci, votre demande est bien enregistrée." surtitre="Demande reçue" />
 
-        <div class="mt-8 rounded-lg border border-line p-6">
+    <section class="mx-auto max-w-2xl px-[var(--spacing-page)] py-12">
+
+        <div class="mt-8 carte">
             <p class="text-base">Votre numéro de commande</p>
             <p class="mt-2 text-2xl font-bold text-brand-900" data-numero>{{ $numero }}</p>
             @if ($serviceNom)

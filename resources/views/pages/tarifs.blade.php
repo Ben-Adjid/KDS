@@ -4,9 +4,9 @@
 @section('description', 'Tarifs de Koubra Digital Service en FCFA : CV professionnel, lettre de motivation, pack CV et lettre, lettre administrative et amélioration de CV.')
 
 @section('contenu')
-    <section class="mx-auto max-w-4xl px-[--spacing-page] py-12">
-        <h1 class="text-3xl font-bold text-brand-900">Tarifs</h1>
-        <p class="mt-3 text-muted">Les prix sont en FCFA. Ils sont lus directement dans le catalogue des services.</p>
+    <x-page-entete titre="Tarifs" surtitre="Prix en FCFA" chapeau="Les prix de chaque offre, avec leur contenu." />
+
+    <section class="mx-auto max-w-4xl px-[var(--spacing-page)] py-12">
 
         <div class="mt-8 overflow-x-auto">
             <table class="w-full min-w-[32rem] border-collapse text-left">
@@ -42,7 +42,7 @@
 
         <ul class="mt-8 space-y-2 text-muted">
             <li>Délai indicatif : 24 à 48 heures ouvrées après réception de toutes les informations.</li>
-            <li>Mode de paiement : à convenir avec la cliente.</li>
+            <li>Mode de paiement : {!! a_fournir('MODE DE PAIEMENT : À FOURNIR') !!}</li>
             <li>Tarif définitif confirmé avant le début du travail.</li>
         </ul>
     </section>

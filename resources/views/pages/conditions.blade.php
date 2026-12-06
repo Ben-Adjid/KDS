@@ -4,9 +4,10 @@
 @section('description', 'Conditions de service : prix, délai indicatif, corrections incluses, annulation, remboursement et propriété des documents.')
 
 @section('contenu')
-    <article class="mx-auto max-w-3xl px-[--spacing-page] py-12">
+    <x-page-entete titre="Conditions de service" surtitre="Informations légales" />
+
+    <article class="mx-auto max-w-3xl px-[var(--spacing-page)] py-12">
         <p class="mb-6 rounded bg-amber-100 p-3 text-sm font-semibold text-amber-900">Texte provisoire : à valider par la cliente.</p>
-        <h1 class="text-3xl font-bold text-brand-900">Conditions de service</h1>
 
         <div class="mt-8 space-y-6">
             <section aria-labelledby="prix">

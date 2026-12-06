@@ -4,8 +4,9 @@
 @section('description', 'Koubra Digital Service : mission, vision, valeurs et fondatrice. Entreprise en cours de formalisation au Tchad.')
 
 @section('contenu')
-    <section class="mx-auto max-w-3xl px-[--spacing-page] py-12">
-        <h1 class="text-3xl font-bold text-brand-900">À propos</h1>
+    <x-page-entete titre="À propos" surtitre="Koubra Digital Service" />
+
+    <section class="mx-auto max-w-3xl px-[var(--spacing-page)] py-12">
 
         <div class="mt-8 space-y-8">
             <section aria-labelledby="presentation">

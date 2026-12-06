@@ -22,12 +22,14 @@
 @endsection
 
 @section('contenu')
-    <article class="mx-auto max-w-3xl px-[--spacing-page] py-12">
-        {{-- 1. Titre --}}
-        <h1 class="text-3xl font-bold text-brand-900">{{ $service->nom }}</h1>
+    {{-- 1. Titre --}}
+    <x-page-entete :titre="$service->nom" surtitre="Service" />
+
+    <div class="mx-auto grid max-w-6xl gap-10 px-[var(--spacing-page)] py-10 lg:grid-cols-3 lg:py-12">
+    <article class="lg:col-span-2">
 
         {{-- 2. Problème du candidat : à fournir par la cliente --}}
-        <section class="mt-8" aria-labelledby="probleme">
+        <section class="mt-2" aria-labelledby="probleme">
             <h2 id="probleme" class="sr-only">Le besoin</h2>
             <p class="text-lg">{!! $service->description ? e($service->description) : a_fournir('TEXTE DU PROBLÈME : À FOURNIR') !!}</p>
         </section>
@@ -65,26 +67,23 @@
             </ul>
         </section>
 
-        {{-- 6. Prix et délai --}}
-        <section class="mt-10 rounded-lg bg-brand-50 p-6" aria-labelledby="prix">
-            <h2 id="prix" class="text-xl font-semibold">Prix et délai</h2>
-            <p class="mt-2 text-2xl font-bold text-brand-700">{{ \App\Support\Montant::fcfa($service->prix_fcfa) }}</p>
-            <ul class="mt-3 space-y-1">
-                <li>Délai indicatif : {{ $service->delai_min_h }} à {{ $service->delai_max_h }} heures après réception de toutes les informations</li>
-                <li>Corrections incluses : {{ $service->corrections_incluses }}</li>
-                <li class="text-muted">Tarif définitif confirmé avant le début du travail.</li>
-            </ul>
-        </section>
-
-        {{-- 7. Questions fréquentes propres au service : à fournir --}}
+        {{-- 6. Questions fréquentes propres au service : à fournir --}}
         <section class="mt-10" aria-labelledby="faq-service">
             <h2 id="faq-service" class="text-xl font-semibold">Questions fréquentes</h2>
             <p class="mt-3">{!! a_fournir('QUESTIONS PROPRES AU SERVICE : À FOURNIR') !!}</p>
         </section>
-
-        {{-- 8. Bouton --}}
-        <div class="mt-10">
-            <a href="/commander?service={{ $service->slug }}" class="btn-principal w-full sm:w-auto">Commander ce service</a>
-        </div>
     </article>
+
+    {{-- 7. Prix, délai et bouton : toujours visibles à droite sur grand écran --}}
+    <aside class="carte h-fit lg:sticky lg:top-24" aria-labelledby="prix">
+        <h2 id="prix" class="text-lg font-semibold text-muted">Prix et délai</h2>
+        <p class="mt-2 text-3xl font-bold text-brand-700">{{ \App\Support\Montant::fcfa($service->prix_fcfa) }}</p>
+        <ul class="mt-4 space-y-2 border-t border-line pt-4 text-base">
+            <li>Délai indicatif : {{ $service->delai_min_h }} à {{ $service->delai_max_h }} heures après réception de toutes les informations</li>
+            <li>Corrections incluses : {{ $service->corrections_incluses }}</li>
+        </ul>
+        <p class="mt-4 text-sm text-muted">Tarif définitif confirmé avant le début du travail.</p>
+        <a href="/commander?service={{ $service->slug }}" class="btn-principal mt-6 w-full">Commander ce service</a>
+    </aside>
+    </div>
 @endsection

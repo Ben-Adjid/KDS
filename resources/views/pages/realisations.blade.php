@@ -14,9 +14,9 @@
             'amelioration' => 'Amélioration',
         ];
     @endphp
-    <section class="mx-auto max-w-6xl px-[--spacing-page] py-12">
-        <h1 class="text-3xl font-bold text-brand-900">Réalisations</h1>
-        <p class="mt-3 max-w-2xl text-muted">Exemples anonymisés : aucun nom, téléphone, adresse ni photo n'est affiché.</p>
+    <x-page-entete titre="Réalisations" surtitre="Exemples" chapeau="Exemples anonymisés : aucun nom, téléphone, adresse ni photo n'est affiché." />
+
+    <section class="mx-auto max-w-6xl px-[var(--spacing-page)] py-12">
 
         <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filtrer par type de document">
             @foreach ($filtres as $valeur => $libelle)
@@ -42,7 +42,7 @@
         @else
             <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($realisations as $realisation)
-                    <li data-type="{{ $realisation->type }}" class="rounded-lg border border-line bg-white p-6">
+                    <li data-type="{{ $realisation->type }}" class="carte">
                         <p class="text-sm font-semibold text-muted">{{ $realisation->service?->nom }} · anonymisé</p>
                         <p class="mt-2 font-semibold">{{ $realisation->titre }}</p>
                     </li>

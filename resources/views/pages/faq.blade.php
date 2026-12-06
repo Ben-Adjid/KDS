@@ -4,8 +4,9 @@
 @section('description', 'Réponses aux questions fréquentes : commande, tarifs, délais, documents, corrections, paiement et confidentialité.')
 
 @section('contenu')
-    <section class="mx-auto max-w-3xl px-[--spacing-page] py-12">
-        <h1 class="text-3xl font-bold text-brand-900">Questions fréquentes</h1>
+    <x-page-entete titre="Questions fréquentes" surtitre="Aide" />
+
+    <section class="mx-auto max-w-3xl px-[var(--spacing-page)] py-12">
 
         {{-- Accordéon natif (élément details) : fonctionne sans JavaScript --}}
         <div class="mt-8 divide-y divide-line border-y border-line">
