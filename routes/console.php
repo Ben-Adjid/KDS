@@ -13,3 +13,4 @@ Artisan::command('inspire', function () {
 Schedule::command('kds:marquer-a-relancer')->dailyAt('00:20');
 Schedule::command('kds:cloturer-commandes')->dailyAt('00:25');
 Schedule::command('kds:anonymiser-commandes')->dailyAt('00:30');
+Schedule::command('kds:sauvegarder')->dailyAt('01:00');
