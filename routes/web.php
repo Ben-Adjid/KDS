@@ -46,3 +46,11 @@ Route::get('/validation/{jeton}', [ValidationClientController::class, 'show'])
     ->where('jeton', '[0-9a-f\-]{36}')->name('validation.show');
 Route::post('/validation/{jeton}', [ValidationClientController::class, 'store'])
     ->where('jeton', '[0-9a-f\-]{36}')->middleware('throttle:contact')->name('validation.store');
+Route::get('/validation/{jeton}/apercu/{page}', [ValidationClientController::class, 'apercu'])
+    ->where(['jeton' => '[0-9a-f\-]{36}', 'page' => '[0-9]{1,2}'])->name('validation.apercu');
+Route::get('/validation/{jeton}/telechargement', [ValidationClientController::class, 'telecharger'])
+    ->where('jeton', '[0-9a-f\-]{36}')->name('validation.telechargement');
+Route::post('/validation/{jeton}/correction', [ValidationClientController::class, 'corriger'])
+    ->where('jeton', '[0-9a-f\-]{36}')->middleware('throttle:contact')->name('validation.correction');
+Route::post('/validation/{jeton}/signalement', [ValidationClientController::class, 'signaler'])
+    ->where('jeton', '[0-9a-f\-]{36}')->middleware('throttle:contact')->name('validation.signalement');

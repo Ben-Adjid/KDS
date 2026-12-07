@@ -39,6 +39,13 @@ class ParametreResource extends Resource
     public const IMAGES = ['logo', 'photo_fondatrice'];
 
     // Nom affiché pour les images (au lieu du repère technique).
+    // Libellés lisibles des règles de suivi (valeurs modifiables par la fondatrice).
+    public const LIBELLES_REGLES = [
+        'fenetre_signalement_heures' => 'Délai pour signaler un problème après validation (heures, 24 à 168)',
+        'conservation_fichier_mois' => 'Durée de conservation du fichier livré (mois, 1 à 60)',
+        'delai_reponse_texte' => 'Délai de réponse affiché au client',
+    ];
+
     public const LIBELLES_IMAGES = [
         'logo' => 'Logo du site',
         'photo_fondatrice' => 'Photo de la fondatrice',
@@ -68,7 +75,7 @@ class ParametreResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('cle')->label('Repère')->searchable()
-                    ->formatStateUsing(fn (string $state) => self::LIBELLES_IMAGES[$state] ?? $state),
+                    ->formatStateUsing(fn (string $state) => self::LIBELLES_IMAGES[$state] ?? self::LIBELLES_REGLES[$state] ?? $state),
                 TextColumn::make('valeur')->label('Valeur')->limit(80)->placeholder('À FOURNIR')
                     ->formatStateUsing(fn (?string $state, Parametre $record) => self::estImage($record)
                         ? ($state ? 'Image envoyée' : null)

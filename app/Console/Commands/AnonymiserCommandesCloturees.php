@@ -10,6 +10,7 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 // V1-19, T-15 : 30 jours après clôture, les données personnelles sont remplacées.
 // Le numéro, le service et le montant sont conservés.
@@ -45,6 +46,22 @@ class AnonymiserCommandesCloturees extends Command
                         'note_interne' => null,
                         'anonymisee_at' => now(),
                     ]);
+
+                    // Cahier DO-04 : la suppression physique passe par l'anonymisation. Le fichier livré
+                    // (CV, lettre) contient des données personnelles : il est supprimé avec ses aperçus.
+                    $disque = Storage::disk('local');
+
+                    if ($commande->fichier_chemin) {
+                        $disque->delete($commande->fichier_chemin);
+                    }
+                    $disque->deleteDirectory('apercus/commandes/'.$commande->id);
+
+                    $commande->forceFill([
+                        'fichier_chemin' => null,
+                        'fichier_nom' => null,
+                        'fichier_supprime_at' => $commande->fichier_supprime_at ?? now(),
+                        'apercu_pages' => 0,
+                    ])->save();
 
                     JournalEntree::enregistrer('anonymisation', $commande, null, ['numero' => $commande->numero]);
                 });

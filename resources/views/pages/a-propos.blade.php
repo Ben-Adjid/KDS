@@ -33,8 +33,8 @@
     <section class="bg-surface py-12" aria-labelledby="fondatrice">
         <div class="mx-auto grid max-w-6xl items-center gap-8 px-[var(--spacing-page)] md:grid-cols-5">
             <div class="md:col-span-2">
-                @if ($photo = parametre_image('photo_fondatrice'))
-                    <img src="{{ $photo }}" alt="Photo de la fondatrice de Koubra Digital Service" class="mx-auto aspect-square w-full max-w-xs rounded-xl border border-line object-cover shadow-sm">
+                @if ($photo = image_optimisee('photo_fondatrice', 640))
+                    <img src="{{ $photo }}" alt="Photo de la fondatrice de Koubra Digital Service" loading="lazy" decoding="async" class="mx-auto aspect-square w-full max-w-xs rounded-xl border border-line object-cover shadow-sm">
                 @else
                     <div class="mx-auto flex aspect-square max-w-xs items-center justify-center rounded-xl border border-dashed border-line bg-white p-6 text-center">
                         {!! a_fournir('PHOTO : À FOURNIR') !!}

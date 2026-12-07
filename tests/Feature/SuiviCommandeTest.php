@@ -78,6 +78,9 @@ class SuiviCommandeTest extends TestCase
             ->assertHasNoActionErrors();
         $this->assertSame(StatutCommande::EN_TRAITEMENT, $commande->fresh()->statut);
 
+        // Un travail doit être déposé avant d'être envoyé à la validation.
+        $commande->forceFill(['fichier_chemin' => 'fichiers/test/travail.pdf', 'fichier_nom' => 'travail.pdf', 'fichier_envoye_at' => now()])->save();
+
         Livewire::actingAs($this->admin())
             ->test(VoirCommande::class, ['record' => $commande->getRouteKey()])
             ->callAction('envoyerValidation')
@@ -158,6 +161,16 @@ class SuiviCommandeTest extends TestCase
 
         $this->assertSame(0, Commande::query()->validationsNonVues()->count());
         $this->assertNotNull($commande->fresh()->validation_vue_at);
+    }
+
+    public function test_la_liste_ouvre_la_fiche_avec_les_actions_de_suivi(): void
+    {
+        $commande = $this->commande(StatutCommande::NOUVELLE);
+
+        $this->actingAs($this->admin())
+            ->get('/admin/commandes')
+            ->assertOk()
+            ->assertSee(route('filament.admin.resources.commandes.voir', $commande), false);
     }
 
     public function test_le_message_whatsapp_pointe_vers_le_numero_du_client(): void

@@ -5,16 +5,20 @@ namespace App\Filament\Resources\Commandes\Pages;
 use App\Actions\ChangerStatutCommande;
 use App\Actions\DemanderCorrection;
 use App\Actions\ModifierMontantCommande;
+use App\Actions\TeleverserFichierCommande;
 use App\Filament\Resources\Commandes\CommandeResource;
 use App\Models\Commande;
 use App\Support\MessagesClient;
 use App\Support\StatutCommande;
 use Filament\Actions\Action;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
+use Filament\Schemas\Components\Utilities\Get;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -30,6 +34,11 @@ class VoirCommande extends ViewRecord
         // Une validation du client est « vue » dès que la fiche est ouverte (badge de navigation).
         if ($this->record->validation_client_at && ! $this->record->validation_vue_at) {
             $this->record->forceFill(['validation_vue_at' => now()])->save();
+        }
+
+        // Une demande de correction du client est vue dès l'ouverture de la fiche.
+        if ($this->record->signalement_client_at && ! $this->record->signalement_vu_at) {
+            $this->record->forceFill(['signalement_vu_at' => now()])->save();
         }
     }
 
@@ -47,6 +56,45 @@ class VoirCommande extends ViewRecord
                 ->visible(fn (Commande $record) => $record->statut === StatutCommande::EN_VERIFICATION)
                 ->action(fn () => $this->passerEtape(StatutCommande::EN_TRAITEMENT, MessagesClient::EN_COURS, 'Traitement démarré')),
 
+            // Dépôt du travail livré (fichier + aperçu). Possible tant que la commande n'est pas livrée.
+            Action::make('televerserFichier')
+                ->label('Téléverser le travail')
+                ->color('gray')
+                ->visible(fn (Commande $record) => in_array($record->statut, [StatutCommande::EN_VERIFICATION, StatutCommande::EN_TRAITEMENT, StatutCommande::EN_VALIDATION], true))
+                ->modalHeading('Téléverser le travail livré')
+                ->modalDescription('Le fichier est stocké de façon privée. Le client voit l\'aperçu filigrané, puis télécharge le fichier après validation. Pour un Word, ajoutez aussi un PDF d\'aperçu.')
+                ->schema([
+                    FileUpload::make('fichier')
+                        ->label('Travail (PDF ou Word, 20 Mo maximum)')
+                        ->required()
+                        ->disk('local')
+                        ->directory('televersements')
+                        ->preserveFilenames()
+                        ->acceptedFileTypes(['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
+                        ->maxSize(20480),
+                    FileUpload::make('apercu')
+                        ->label('PDF d\'aperçu (obligatoire pour un Word)')
+                        ->disk('local')
+                        ->directory('televersements')
+                        ->preserveFilenames()
+                        ->acceptedFileTypes(['application/pdf'])
+                        ->maxSize(20480)
+                        ->required(fn (Get $get) => str_ends_with(strtolower((string) $get('fichier')), '.doc')
+                            || str_ends_with(strtolower((string) $get('fichier')), '.docx')),
+                ])
+                ->action(function (array $data) {
+                    $this->televerser($data);
+                }),
+
+            Action::make('telechargerFichier')
+                ->label('Télécharger le fichier')
+                ->color('gray')
+                ->visible(fn (Commande $record) => $record->fichierDisponible())
+                ->action(fn (Commande $record) => response()->download(
+                    Storage::disk('local')->path($record->fichier_chemin),
+                    $record->fichier_nom,
+                )),
+
             Action::make('envoyerValidation')
                 ->label('Envoyer pour validation')
                 ->color('success')
@@ -54,7 +102,15 @@ class VoirCommande extends ViewRecord
                 ->requiresConfirmation()
                 ->modalHeading('Envoyer le travail au client pour validation ?')
                 ->modalDescription('Un lien de validation personnel est créé. Envoyez-le au client par WhatsApp (le bouton apparaîtra ensuite).')
-                ->action(fn () => $this->passerEtape(StatutCommande::EN_VALIDATION, MessagesClient::VALIDATION, 'Travail envoyé pour validation', true)),
+                ->action(function () {
+                    if (! $this->record->fichierDisponible()) {
+                        Notification::make()->title('Téléversez d\'abord le travail livré.')->danger()->send();
+
+                        return;
+                    }
+
+                    $this->passerEtape(StatutCommande::EN_VALIDATION, MessagesClient::VALIDATION, 'Travail envoyé pour validation', true);
+                }),
 
             Action::make('renvoyerValidation')
                 ->label('Renvoyer le lien de validation')
@@ -161,6 +217,16 @@ class VoirCommande extends ViewRecord
             }
 
             if ($cible !== null && $cible !== $this->record->statut) {
+                // Nouvelle version envoyée après une correction faite par le client une fois le travail validé :
+                // le client doit valider à nouveau. L'ancienne validation reste dans le journal.
+                if ($cible === StatutCommande::EN_VALIDATION && $this->record->validation_client_at) {
+                    $this->record->forceFill([
+                        'validation_client_at' => null,
+                        'commentaire_validation' => null,
+                        'validation_vue_at' => null,
+                    ])->save();
+                }
+
                 app(ChangerStatutCommande::class)($this->record, $cible);
             }
 
@@ -193,6 +259,37 @@ class VoirCommande extends ViewRecord
         }
 
         $notification->send();
+    }
+
+    // Dépôt du fichier : la copie temporaire du formulaire est supprimée une fois le fichier rangé.
+    private function televerser(array $data): void
+    {
+        $disque = Storage::disk('local');
+        $chemin = fn ($valeur) => is_array($valeur) ? (string) reset($valeur) : (string) $valeur;
+        $fichier = $chemin($data['fichier'] ?? null);
+        $apercu = $chemin($data['apercu'] ?? null) ?: null;
+
+        try {
+            $resultat = app(TeleverserFichierCommande::class)(
+                $this->record,
+                $disque->path($fichier),
+                basename($fichier),
+                $apercu ? $disque->path($apercu) : null,
+                $apercu ? basename($apercu) : null,
+            );
+
+            $this->record->refresh();
+
+            if ($resultat['erreur_apercu']) {
+                Notification::make()->title('Travail téléversé')->body($resultat['erreur_apercu'])->warning()->persistent()->send();
+            } else {
+                Notification::make()->title('Travail téléversé')->body('Aperçu prêt : '.$resultat['apercu_pages'].' page(s).')->success()->send();
+            }
+        } catch (ValidationException $e) {
+            Notification::make()->title(collect($e->errors())->flatten()->first())->danger()->send();
+        } finally {
+            $disque->delete(array_filter([$fichier, $apercu]));
+        }
     }
 
     private function executer(\Closure $operation, string $succes): void

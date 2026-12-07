@@ -55,14 +55,12 @@
 
 <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Aller au contenu</a>
 
-<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-[var(--spacing-page)] py-3">
-        <a href="/" class="flex min-w-0 flex-1 items-center gap-2 text-sm font-bold leading-tight text-brand-700 no-underline sm:flex-none sm:text-lg">
-            @if ($logo = parametre_image('logo'))
-                <img src="{{ $logo }}" alt="" class="hidden h-8 w-auto max-w-[3rem] shrink-0 object-contain sm:block">
-            @else
-                <span aria-hidden="true" class="hidden h-7 w-7 shrink-0 rounded-md bg-brand-700 sm:inline-block"></span>
-            @endif
+<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-sm">
+    <div class="filet-marque h-1" aria-hidden="true"></div>
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-[var(--spacing-page)] py-2.5">
+        <a href="/" class="flex min-w-0 flex-1 items-center gap-2.5 text-sm font-bold leading-tight text-brand-900 no-underline sm:flex-none sm:text-lg">
+            {{-- Logo optimisé (19 Ko) ; l'image enregistrée dans « Textes du site » a priorité si elle existe. --}}
+            <img src="{{ image_optimisee('logo', 120) ?? asset('images/logo-kds.webp') }}" alt="" width="40" height="44" decoding="async" class="h-10 w-auto shrink-0">
             <span class="min-w-0">Koubra Digital Service</span>
         </a>
 
@@ -97,6 +95,7 @@
 </main>
 
 <footer class="mt-auto bg-brand-900 text-brand-100">
+    <div class="filet-marque h-1" aria-hidden="true"></div>
     <div class="mx-auto grid max-w-6xl gap-6 px-[var(--spacing-page)] py-7 text-sm md:grid-cols-3 md:gap-8">
         <div>
             <p class="text-base font-bold text-white">Koubra Digital Service</p>

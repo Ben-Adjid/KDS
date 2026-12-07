@@ -44,6 +44,57 @@ if (! function_exists('parametre_image')) {
     }
 }
 
+// Version allégée (WebP, largeur maximale) d'une image téléversée, créée une fois puis mise en cache.
+// Sans GD/WebP, ou si l'image ne se lit pas, l'image d'origine est renvoyée. Null si rien n'est envoyé.
+if (! function_exists('image_optimisee')) {
+    function image_optimisee(string $cle, int $largeur = 320): ?string
+    {
+        $chemin = Parametre::valeur($cle);
+        $disque = Storage::disk('public');
+
+        if (! $chemin || ! $disque->exists($chemin)) {
+            return null;
+        }
+
+        if (! function_exists('imagewebp')) {
+            return $disque->url($chemin);
+        }
+
+        // La clé du cache dépend du fichier et de sa taille : un nouveau téléversement produit une nouvelle version.
+        $cible = 'optimisees/'.md5($chemin.'|'.$disque->lastModified($chemin).'|'.$largeur).'.webp';
+
+        if ($disque->exists($cible)) {
+            return $disque->url($cible);
+        }
+
+        $source = @imagecreatefromstring((string) $disque->get($chemin));
+
+        if ($source === false) {
+            return $disque->url($chemin);
+        }
+
+        $largeurOrigine = imagesx($source);
+        $hauteurOrigine = imagesy($source);
+        $echelle = min(1, $largeur / max(1, $largeurOrigine));
+        $nouvelleLargeur = max(1, (int) round($largeurOrigine * $echelle));
+        $nouvelleHauteur = max(1, (int) round($hauteurOrigine * $echelle));
+
+        $destination = imagecreatetruecolor($nouvelleLargeur, $nouvelleHauteur);
+        imagealphablending($destination, false);
+        imagesavealpha($destination, true);
+        imagecopyresampled($destination, $source, 0, 0, 0, 0, $nouvelleLargeur, $nouvelleHauteur, $largeurOrigine, $hauteurOrigine);
+
+        ob_start();
+        imagewebp($destination, null, 84);
+        $disque->put($cible, (string) ob_get_clean());
+
+        imagedestroy($source);
+        imagedestroy($destination);
+
+        return $disque->url($cible);
+    }
+}
+
 // Repère visible d'un contenu manquant.
 if (! function_exists('a_fournir')) {
     function a_fournir(string $libelle = 'À FOURNIR'): HtmlString

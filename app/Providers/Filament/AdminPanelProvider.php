@@ -40,23 +40,24 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->sidebarCollapsibleOnDesktop()
             ->unsavedChangesAlerts()
-            // Couleur principale provisoire, à remplacer par la couleur du logo (Q-03, à confirmer).
-            // Gamme de bleu nuit issue de la couleur du site (#1F3A5F au niveau 600), au lieu du bleu par défaut.
+            // Couleurs tirées du logo KDS : bleu royal (600 = #2437c6) et bleu nuit (900 = #1b1047).
             ->colors([
                 'primary' => [
-                    50 => '#eef3f9',
-                    100 => '#d9e4f1',
-                    200 => '#b3c7de',
-                    300 => '#88a8c9',
-                    400 => '#5f88b3',
-                    500 => '#3d6a98',
-                    600 => '#1f3a5f',
-                    700 => '#1a3252',
-                    800 => '#14263f',
-                    900 => '#0f1d31',
-                    950 => '#0a1424',
+                    50 => '#f1f0ff',
+                    100 => '#e2e0ff',
+                    200 => '#c4c0ff',
+                    300 => '#a29cff',
+                    400 => '#7f76f5',
+                    500 => '#5b50e6',
+                    600 => '#2437c6',
+                    700 => '#1f2fa8',
+                    800 => '#1b2785',
+                    900 => '#1b1047',
+                    950 => '#120a33',
                 ],
             ])
+            ->brandLogo(asset('images/logo-kds.webp'))
+            ->brandLogoHeight('2.5rem')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')

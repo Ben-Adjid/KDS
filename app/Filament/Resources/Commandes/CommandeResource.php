@@ -93,6 +93,32 @@ class CommandeResource extends Resource
                         ->columnSpanFull(),
                 ]),
 
+            Section::make('Travail livré')->columns(2)
+                ->hidden(fn (Commande $record) => ! $record->fichier_envoye_at)
+                ->schema([
+                    TextEntry::make('fichier_nom')->label('Fichier')->placeholder('—'),
+                    TextEntry::make('fichier_taille')->label('Taille')->formatStateUsing(fn ($state) => match (true) {
+                        ! $state => '—',
+                        $state >= 1048576 => number_format($state / 1048576, 1, ',', ' ').' Mo',
+                        default => number_format($state / 1024, 0, ',', ' ').' Ko',
+                    }),
+                    TextEntry::make('fichier_envoye_at')->label('Déposé le')->dateTime('d/m/Y H:i'),
+                    TextEntry::make('apercu_pages')->label('Pages en aperçu')->placeholder('Aucun aperçu'),
+                    TextEntry::make('nb_telechargements')->label('Téléchargements par le client'),
+                    TextEntry::make('suppression')->label('Suppression prévue le')
+                        ->state(fn (Commande $record) => $record->dateSuppressionFichier()?->format('d/m/Y'))
+                        ->placeholder('Fichier supprimé ou non livré'),
+                ]),
+
+            Section::make('Demande de correction du client')->columns(2)
+                ->hidden(fn (Commande $record) => ! $record->signalement_client_at)
+                ->schema([
+                    TextEntry::make('signalement_phase')->label('Moment')
+                        ->formatStateUsing(fn (?string $state) => $state === 'avant' ? 'Avant validation' : 'Après validation'),
+                    TextEntry::make('signalement_client_at')->label('Reçue le')->dateTime('d/m/Y H:i'),
+                    TextEntry::make('signalement_texte')->label('Message du client')->columnSpanFull(),
+                ]),
+
             Section::make('Note interne')->schema([
                 TextEntry::make('note_interne')->hiddenLabel()->placeholder('Aucune note'),
             ]),
@@ -124,7 +150,7 @@ class CommandeResource extends Resource
     // Badge : validations laissées par les clients et pas encore ouvertes.
     public static function getNavigationBadge(): ?string
     {
-        $nombre = Commande::query()->validationsNonVues()->count();
+        $nombre = Commande::query()->aTraiterClient()->count();
 
         return $nombre > 0 ? (string) $nombre : null;
     }
@@ -179,8 +205,12 @@ class CommandeResource extends Resource
                     ->label('Exporter en CSV')
                     ->action(fn ($livewire) => ExportCommandes::telecharger($livewire->getFilteredSortedTableQuery() ?? Commande::query())),
             ])
+            // Ouvre la fiche complète (page avec les actions de suivi), et non une fenêtre en lecture seule.
+            ->recordUrl(fn (Commande $record) => static::getUrl('voir', ['record' => $record]))
             ->recordActions([
-                ViewAction::make()->label('Voir'),
+                ViewAction::make()
+                    ->label('Voir')
+                    ->url(fn (Commande $record) => static::getUrl('voir', ['record' => $record])),
             ])
             ->defaultSort('created_at', 'desc')
             ->paginated([10, 25, 50]);

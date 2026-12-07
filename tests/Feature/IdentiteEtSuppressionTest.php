@@ -84,7 +84,9 @@ class IdentiteEtSuppressionTest extends TestCase
 
         $this->assertNotNull($chemin);
         Storage::disk('public')->assertExists($chemin);
-        $this->get('/')->assertSee($chemin, false);
+        // Le logo s'affiche dans sa version allégée (WebP mis en cache), créée à partir du fichier téléversé.
+        $this->get('/')->assertSee('optimisees/', false);
+        $this->assertSame(1, count(Storage::disk('public')->files('optimisees')));
     }
 
     public function test_marquer_un_message_de_contact_traite_l_enregistre(): void

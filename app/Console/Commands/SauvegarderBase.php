@@ -2,10 +2,12 @@
 
 namespace App\Console\Commands;
 
+use App\Actions\SauvegarderFichiers;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Symfony\Component\Process\Process;
 
 // Sauvegarde quotidienne (cahier §16, V1-20) : export compressé, conservé 30 jours.
@@ -51,6 +53,13 @@ class SauvegarderBase extends Command
         $sortie = gzopen($fichier, 'wb9');
         gzwrite($sortie, $processus->getOutput());
         gzclose($sortie);
+
+        // Fichiers livrés : archive à part (la base n'en contient pas). Échec signalé, sans bloquer la sauvegarde de la base.
+        $archiveFichiers = app(SauvegarderFichiers::class)($dossier);
+
+        if ($archiveFichiers === null && is_dir(Storage::disk('local')->path('fichiers'))) {
+            $this->warn('Archive des fichiers livrés non créée (dossier vide ou erreur d\'écriture).');
+        }
 
         $supprimees = 0;
 

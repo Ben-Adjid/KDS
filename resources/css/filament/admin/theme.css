@@ -11,7 +11,7 @@
 
 /* Titres de page dans la couleur de marque, avec un peu plus de rythme. */
 .fi-header-heading {
-    color: #14263f;
+    color: #1b1047;
     font-weight: 700;
     letter-spacing: -0.01em;
 }
@@ -20,33 +20,33 @@
 .fi-section,
 .fi-wi-stats-overview-stat {
     border-radius: 0.75rem;
-    box-shadow: 0 1px 2px rgb(20 38 63 / 0.06);
+    box-shadow: 0 1px 2px rgb(27 16 71 / 0.06);
 }
 
 /* Barre latérale : fond légèrement teinté pour la distinguer du contenu. */
 .fi-sidebar {
-    background-color: #f7f9fb;
+    background-color: #f8f7fd;
 }
 
 /* Barre supérieure : fond blanc, filet de séparation net. */
 .fi-topbar > nav {
-    border-bottom: 1px solid #d6dce5;
+    border-bottom: 1px solid #e3e0f0;
 }
 
 /* Page de connexion : carte centrée, titre dans la couleur de marque. */
 .fi-simple-main {
     border-radius: 1rem;
-    box-shadow: 0 10px 30px rgb(20 38 63 / 0.10);
+    box-shadow: 0 10px 30px rgb(27 16 71 / 0.10);
 }
 
 /* Chiffres clés : valeurs dans la couleur de marque. */
 .fi-wi-stats-overview-stat-value {
-    color: #1f3a5f;
+    color: #2437c6;
 }
 
 /* Page de connexion : fond dégradé de la marque, carte avec filet supérieur, marque centrée. */
 body:has(.fi-simple-page) {
-    background: linear-gradient(160deg, #eef3f9 0%, #ffffff 55%, #eef3f9 100%);
+    background: linear-gradient(160deg, #f1f0ff 0%, #ffffff 55%, #f1f0ff 100%);
     min-height: 100vh;
 }
 
@@ -55,7 +55,7 @@ body:has(.fi-simple-page) {
 }
 
 .fi-simple-main {
-    border-top: 4px solid #1f3a5f;
+    border-top: 4px solid #2437c6;
     padding: 2rem 2rem 2.25rem;
     max-width: 26rem;
 }
@@ -66,14 +66,14 @@ body:has(.fi-simple-page) {
 }
 
 .fi-simple-header-heading {
-    color: #14263f;
+    color: #1b1047;
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.01em;
 }
 
 .fi-simple-header-subheading {
-    color: #4a5565;
+    color: #55517a;
     font-size: 0.95rem;
     line-height: 1.5;
 }
@@ -93,11 +93,11 @@ body:has(.fi-simple-page) {
     align-items: center;
     justify-content: center;
     border-radius: 0.875rem;
-    background: #1f3a5f;
+    background: #2437c6;
     color: #ffffff;
     font-weight: 700;
     letter-spacing: 0.04em;
-    box-shadow: 0 6px 16px rgb(31 58 95 / 0.25);
+    box-shadow: 0 6px 16px rgb(27 16 71 / 0.25);
 }
 
 .fi-connexion-logo {
@@ -112,13 +112,13 @@ body:has(.fi-simple-page) {
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #4a5565;
+    color: #55517a;
 }
 
 /* Barre latérale : séparation nette, titres de groupe, élément actif en bleu nuit. */
 .fi-sidebar {
-    border-right: 1px solid #d6dce5;
-    box-shadow: 1px 0 0 rgb(20 38 63 / 0.02);
+    border-right: 1px solid #e3e0f0;
+    box-shadow: 1px 0 0 rgb(27 16 71 / 0.02);
 }
 
 .fi-sidebar-group-label {
@@ -128,7 +128,7 @@ body:has(.fi-simple-page) {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6b7585;
+    color: #6a6690;
 }
 
 .fi-sidebar-item-btn {
@@ -138,14 +138,14 @@ body:has(.fi-simple-page) {
 }
 
 .fi-sidebar-item-btn:hover {
-    background-color: #eef3f9;
+    background-color: #f1f0ff;
 }
 
 .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
 .fi-sidebar-item.fi-active .fi-sidebar-item-btn {
-    background-color: #1f3a5f;
+    background-color: #2437c6;
     color: #ffffff;
-    box-shadow: 0 4px 10px rgb(31 58 95 / 0.2);
+    box-shadow: 0 4px 10px rgb(27 16 71 / 0.2);
 }
 
 .fi-sidebar-item.fi-active .fi-sidebar-item-icon {
@@ -154,7 +154,7 @@ body:has(.fi-simple-page) {
 
 /* Barre supérieure : ombre légère pour la détacher du contenu. */
 .fi-topbar > nav {
-    box-shadow: 0 1px 3px rgb(20 38 63 / 0.08);
+    box-shadow: 0 1px 3px rgb(27 16 71 / 0.08);
 }
 
 /* Sélecteur « par page » : un seul cadre propre, arrondi, aux couleurs de la marque. */
@@ -162,7 +162,7 @@ body:has(.fi-simple-page) {
     display: inline-flex;
     align-items: center;
     overflow: hidden;
-    border: 1px solid #d6dce5;
+    border: 1px solid #e3e0f0;
     border-radius: 0.5rem;
     background-color: #ffffff;
 }
@@ -170,23 +170,23 @@ body:has(.fi-simple-page) {
 .fi-pagination-records-per-page-select {
     padding: 0.4rem 0.75rem;
     font-size: 0.85rem;
-    color: #4a5565;
+    color: #55517a;
 }
 
 .fi-pagination-records-per-page-select-ctn select {
     border: 0;
-    border-left: 1px solid #d6dce5;
+    border-left: 1px solid #e3e0f0;
     padding: 0.4rem 2rem 0.4rem 0.75rem;
-    background-color: #f7f9fb;
+    background-color: #f8f7fd;
     font-weight: 600;
-    color: #14263f;
+    color: #1b1047;
     border-radius: 0;
 }
 
 /* Pagination : boutons et page active dans la couleur de marque. */
 .fi-pagination-item-btn[aria-current="page"],
 .fi-pagination-item.fi-active .fi-pagination-item-btn {
-    background-color: #1f3a5f;
+    background-color: #2437c6;
     color: #ffffff;
 }
 

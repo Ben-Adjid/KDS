@@ -26,6 +26,11 @@ class ParametresSeeder extends Seeder
             Parametre::updateOrCreate(['cle' => $cle], ['valeur' => $valeur]);
         }
 
+        // Règles de suivi : réglées par la fondatrice, sans écraser une valeur déjà modifiée.
+        Parametre::firstOrCreate(['cle' => 'fenetre_signalement_heures'], ['valeur' => '48']);
+        Parametre::firstOrCreate(['cle' => 'conservation_fichier_mois'], ['valeur' => '12']);
+        Parametre::firstOrCreate(['cle' => 'delai_reponse_texte'], ['valeur' => '48 heures ouvrées']);
+
         // Images : créées vides, sans écraser une image déjà téléversée.
         foreach (['logo', 'photo_fondatrice'] as $cle) {
             Parametre::firstOrCreate(['cle' => $cle], ['valeur' => null]);

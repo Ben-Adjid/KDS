@@ -22,7 +22,7 @@ class MessagesClient
         return [
             self::RECEPTION => 'Bonjour {nom}, votre demande {numero} pour le service « {service} » est bien reçue. Nous revenons vers vous rapidement. Koubra Digital Service',
             self::EN_COURS => 'Bonjour {nom}, votre dossier {numero} est en cours de traitement. Koubra Digital Service',
-            self::VALIDATION => 'Bonjour {nom}, votre travail « {service} » ({numero}) est prêt. Consultez-le et validez-le ici : {lien}. Merci de laisser un commentaire d\'au moins 10 caractères. Koubra Digital Service',
+            self::VALIDATION => 'Bonjour {nom}, votre travail « {service} » ({numero}) est prêt. Consultez l\'aperçu ici : {lien}. Pour télécharger le fichier complet, validez d\'abord votre travail avec un commentaire (au moins 10 caractères) : le téléchargement s\'ouvre ensuite sur la même page. Koubra Digital Service',
             self::ARCHIVAGE => 'Bonjour {nom}, votre dossier {numero} est clôturé. Merci pour votre confiance. Koubra Digital Service',
         ];
     }
