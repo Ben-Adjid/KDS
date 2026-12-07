@@ -48,6 +48,9 @@
                     <li class="carte">
                         <p class="text-sm font-semibold text-muted">{{ $realisation->service?->nom }} · anonymisé</p>
                         <p class="mt-2 font-semibold">{{ $realisation->titre }}</p>
+                        @if ($realisation->document_path)
+                            <a href="{{ Storage::disk('public')->url($realisation->document_path) }}" class="btn-secondaire mt-auto !min-h-10 !px-3 !py-1.5 text-sm" download>Télécharger l'exemple (PDF)</a>
+                        @endif
                     </li>
                 @endforeach
             </ul>

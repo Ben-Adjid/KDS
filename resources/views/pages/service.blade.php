@@ -22,6 +22,11 @@
 @endsection
 
 @section('contenu')
+    {{-- 0. Retour vers la liste des services. --}}
+    <div class="mx-auto max-w-6xl px-[var(--spacing-page)] pt-6">
+        <a href="{{ route('services') }}" class="btn-secondaire !min-h-10 !px-3 !py-1.5 text-sm">← Retour aux services</a>
+    </div>
+
     {{-- 1. Titre --}}
     <x-page-entete :titre="$service->nom" surtitre="Service" />
 

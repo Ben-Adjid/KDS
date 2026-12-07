@@ -29,7 +29,7 @@ class Realisation extends Model
     protected $table = 'realisations';
 
     protected $fillable = [
-        'titre', 'type', 'service_id', 'image_path', 'avant_image_path',
+        'titre', 'type', 'service_id', 'image_path', 'avant_image_path', 'document_path',
         'anonymisee', 'accord_at', 'publiee', 'ordre',
     ];
 

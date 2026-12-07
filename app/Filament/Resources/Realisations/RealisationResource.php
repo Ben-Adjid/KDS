@@ -54,6 +54,13 @@ class RealisationResource extends Resource
                 TextInput::make('ordre')->numeric()->integer()->default(0),
                 FileUpload::make('image_path')->label('Image anonymisée')->image()->disk('public')->directory('realisations'),
                 FileUpload::make('avant_image_path')->label('Image avant (amélioration de CV, avec accord)')->image()->disk('public')->directory('realisations'),
+                FileUpload::make('document_path')->label('Exemple en PDF (anonymisé)')
+                    ->helperText('PDF uniquement, 5 Mo maximum. Le document doit être anonymisé avant envoi : il sera visible par tous une fois la réalisation publiée.')
+                    ->acceptedFileTypes(['application/pdf'])
+                    ->maxSize(5120)
+                    ->disk('public')
+                    ->directory('realisations/documents')
+                    ->visibility('public'),
             ]),
             Section::make('Publication')->columns(2)->schema([
                 Toggle::make('anonymisee')->label('Anonymisation confirmée')

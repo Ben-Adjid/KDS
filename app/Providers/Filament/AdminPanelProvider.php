@@ -10,7 +10,6 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -33,10 +32,6 @@ class AdminPanelProvider extends PanelProvider
             // Même apparence claire que le site public ; thème du projet pour les vues personnalisées.
             ->darkMode(false)
             ->navigationGroups(['Activité', 'Catalogue', 'Site', 'Administration'])
-            ->renderHook(
-                PanelsRenderHook::SIMPLE_PAGE_START,
-                fn () => view('filament.auth.marque'),
-            )
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->sidebarCollapsibleOnDesktop()
             ->unsavedChangesAlerts()

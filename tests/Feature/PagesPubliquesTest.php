@@ -8,6 +8,7 @@ use App\Models\Temoignage;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 // Phase 2 : pages publiques (cahier §5 ; V1-01, V1-12, V1-13, V1-21, V1-22 partiel, T-01, T-10).
@@ -51,6 +52,39 @@ class PagesPubliquesTest extends TestCase
         }
 
         $this->assertCount(count($titres), array_unique($titres), 'Deux pages ont le même titre.');
+    }
+
+    public function test_la_fiche_service_propose_un_retour_vers_les_services(): void
+    {
+        $service = Service::where('actif', true)->firstOrFail();
+
+        $this->get('/services/'.$service->slug)
+            ->assertOk()
+            ->assertSee('Retour aux services')
+            ->assertSee('href="'.route('services').'"', false);
+    }
+
+    public function test_un_exemple_pdf_n_est_visible_que_si_la_realisation_est_publiee(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('realisations/documents/exemple.pdf', '%PDF-1.4');
+        $service = Service::where('slug', 'cv-professionnel')->firstOrFail();
+
+        $publiee = Realisation::create([
+            'titre' => 'Exemple publié',
+            'type' => 'cv',
+            'service_id' => $service->id,
+            'anonymisee' => true,
+            'accord_at' => now(),
+            'publiee' => true,
+            'document_path' => 'realisations/documents/exemple.pdf',
+        ]);
+
+        $this->get('/realisations')->assertOk()->assertSee("Télécharger l'exemple (PDF)", false);
+
+        $publiee->update(['publiee' => false]);
+
+        $this->get('/realisations')->assertOk()->assertDontSee('realisations/documents/exemple.pdf', false);
     }
 
     public function test_les_prix_viennent_de_la_base(): void
