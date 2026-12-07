@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -29,7 +30,20 @@ class Commande extends Model
             'date_confirmation' => 'datetime',
             'date_livraison' => 'datetime',
             'anonymisee_at' => 'datetime',
+            'validation_client_at' => 'datetime',
+            'validation_vue_at' => 'datetime',
         ];
+    }
+
+    // Validations laissées par le client et pas encore ouvertes par l'administration (badge de navigation).
+    public function scopeValidationsNonVues(Builder $query): Builder
+    {
+        return $query->whereNotNull('validation_client_at')->whereNull('validation_vue_at');
+    }
+
+    public function lienValidation(): ?string
+    {
+        return $this->jeton_validation ? url('/validation/'.$this->jeton_validation) : null;
     }
 
     // Témoignage laissé par le client après cette commande (un seul par commande).

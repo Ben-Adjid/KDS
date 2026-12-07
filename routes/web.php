@@ -5,6 +5,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PagesPubliquesController;
 use App\Http\Controllers\PlanDuSiteController;
 use App\Http\Controllers\TemoignageClientController;
+use App\Http\Controllers\ValidationClientController;
 use Illuminate\Support\Facades\Route;
 
 // Pages publiques de la version 1 (cahier §4.3 et §5).
@@ -39,3 +40,9 @@ Route::get('/temoignage/{jeton}', [TemoignageClientController::class, 'create'])
     ->where('jeton', '[0-9a-f\-]{36}')->name('temoignage.create');
 Route::post('/temoignage/{jeton}', [TemoignageClientController::class, 'store'])
     ->where('jeton', '[0-9a-f\-]{36}')->middleware('throttle:contact')->name('temoignage.store');
+
+// Validation du travail par le client (suivi V1) : lien personnel, commentaire obligatoire.
+Route::get('/validation/{jeton}', [ValidationClientController::class, 'show'])
+    ->where('jeton', '[0-9a-f\-]{36}')->name('validation.show');
+Route::post('/validation/{jeton}', [ValidationClientController::class, 'store'])
+    ->where('jeton', '[0-9a-f\-]{36}')->middleware('throttle:contact')->name('validation.store');

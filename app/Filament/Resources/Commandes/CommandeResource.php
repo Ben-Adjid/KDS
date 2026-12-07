@@ -15,6 +15,7 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Infolists\Components\ViewEntry;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -51,6 +52,9 @@ class CommandeResource extends Resource
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
+            Section::make('Suivi de la commande')->schema([
+                ViewEntry::make('frise')->hiddenLabel()->view('filament.commandes.frise'),
+            ]),
             Section::make('Candidat')->columns(2)->schema([
                 TextEntry::make('nom'),
                 TextEntry::make('telephone')->label('Téléphone')->copyable(),
@@ -78,6 +82,17 @@ class CommandeResource extends Resource
                     ->state(fn (Commande $record) => 'Bonjour '.$record->nom.', au sujet de ma demande '.$record->numero.' pour le service « '.$record->service->nom.' ».')
                     ->copyable(),
             ]),
+            Section::make('Validation du client')->columns(2)
+                ->hidden(fn (Commande $record) => ! $record->jeton_validation)
+                ->schema([
+                    TextEntry::make('validation_client_at')->label('Validée le')->dateTime('d/m/Y H:i')->placeholder('Pas encore validée'),
+                    TextEntry::make('commentaire_validation')->label('Commentaire du client')->placeholder('—')->columnSpanFull(),
+                    TextEntry::make('lien_validation')->label('Lien de validation')
+                        ->state(fn (Commande $record) => $record->lienValidation())
+                        ->copyable()
+                        ->columnSpanFull(),
+                ]),
+
             Section::make('Note interne')->schema([
                 TextEntry::make('note_interne')->hiddenLabel()->placeholder('Aucune note'),
             ]),
@@ -106,6 +121,19 @@ class CommandeResource extends Resource
         return $schema;
     }
 
+    // Badge : validations laissées par les clients et pas encore ouvertes.
+    public static function getNavigationBadge(): ?string
+    {
+        $nombre = Commande::query()->validationsNonVues()->count();
+
+        return $nombre > 0 ? (string) $nombre : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'success';
+    }
+
     public static function table(Table $table): Table
     {
         return $table
@@ -122,6 +150,9 @@ class CommandeResource extends Resource
                 TextColumn::make('montant_fcfa')
                     ->label('Montant')
                     ->formatStateUsing(fn ($state) => $state === null ? '—' : Montant::fcfa((int) $state)),
+                IconColumn::make('client_valide')->label('Validée par le client')
+                    ->state(fn (Commande $record) => $record->validation_client_at !== null)
+                    ->boolean(),
                 IconColumn::make('a_relancer')->label('À relancer')->boolean(),
             ])
             ->filters([
