@@ -6,6 +6,7 @@ use App\Filament\Resources\Temoignages\Pages\CreateTemoignage;
 use App\Filament\Resources\Temoignages\Pages\EditTemoignage;
 use App\Filament\Resources\Temoignages\Pages\ListTemoignages;
 use App\Models\Temoignage;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DateTimePicker;
@@ -68,10 +69,38 @@ class TemoignageResource extends Resource
                 TextColumn::make('prenom')->searchable(),
                 TextColumn::make('ville'),
                 TextColumn::make('note')->label('Note')->formatStateUsing(fn ($state) => $state ? $state.' / 5' : '—'),
-                IconColumn::make('publie')->label('Publié')->boolean(),
+                TextColumn::make('statut')->label('Statut')->badge()
+                    ->state(fn (Temoignage $record) => match (true) {
+                        $record->publie => 'Publié',
+                        $record->trashed() => 'Retiré',
+                        default => 'À valider',
+                    })
+                    ->color(fn (string $state) => match ($state) {
+                        'Publié' => 'success',
+                        'À valider' => 'warning',
+                        default => 'gray',
+                    }),
                 IconColumn::make('accord_at')->label('Accord')->boolean(),
             ])
             ->recordActions([
+                Action::make('publier')
+                    ->label('Publier')
+                    ->color('success')
+                    ->visible(fn (Temoignage $record) => ! $record->publie && $record->accord_at !== null)
+                    ->requiresConfirmation()
+                    ->modalHeading('Publier ce témoignage sur le site ?')
+                    ->modalDescription('Il sera visible par tous les visiteurs, avec le prénom, la ville, la note et le texte.')
+                    ->modalSubmitActionLabel('Oui, publier')
+                    ->modalCancelActionLabel('Annuler')
+                    ->action(function (Temoignage $record) {
+                        // Affectation directe : « publie » n'est pas saisi par le formulaire public.
+                        $record->publie = true;
+                        $record->save();
+                    })
+                    ->successNotification(fn (Temoignage $record) => Notification::make()
+                        ->success()
+                        ->title('Témoignage publié')
+                        ->body('Le témoignage de '.$record->prenom.' est visible sur le site.')),
                 EditAction::make()->label('Modifier'),
                 DeleteAction::make()
                     ->label('Supprimer')

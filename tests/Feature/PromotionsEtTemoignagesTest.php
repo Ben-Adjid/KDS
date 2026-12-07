@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Filament\Resources\Commandes\Pages\VoirCommande;
+use App\Filament\Resources\Temoignages\Pages\ListTemoignages;
 use App\Models\Commande;
 use App\Models\Promotion;
 use App\Models\Service;
@@ -107,8 +108,13 @@ class PromotionsEtTemoignagesTest extends TestCase
         ])->assertRedirect(route('temoignage.merci'));
 
         $temoignage = Temoignage::where('commande_id', $commande->id)->firstOrFail();
-        $this->assertTrue($temoignage->publie);
+        $this->assertFalse($temoignage->publie, 'Le témoignage attend la validation de la fondatrice.');
+        $this->assertNotNull($temoignage->accord_at);
         $this->assertSame(5, $temoignage->note);
+
+        $this->get('/temoignages')->assertOk()->assertDontSee('Un CV très bien présenté');
+
+        $temoignage->update(['publie' => true]);
 
         $this->get('/temoignages')->assertOk()->assertSee('Aminata')->assertSee('Un CV très bien présenté');
     }
@@ -151,6 +157,36 @@ class PromotionsEtTemoignagesTest extends TestCase
         ])->assertSessionHasErrors('accord');
 
         $this->assertDatabaseCount('temoignages', 0);
+    }
+
+    public function test_un_temoignage_supprime_bloque_un_nouvel_envoi_sur_la_meme_commande(): void
+    {
+        $commande = $this->commandeLivree();
+        $donnees = ['prenom' => 'Aminata', 'note' => 4, 'texte' => 'Un texte assez long pour être accepté.', 'accord' => '1'];
+
+        $this->post('/temoignage/'.$commande->jeton_temoignage, $donnees);
+        Temoignage::where('commande_id', $commande->id)->firstOrFail()->delete();
+
+        $this->post('/temoignage/'.$commande->jeton_temoignage, $donnees)->assertSessionHasErrors('texte');
+        $this->assertSame(1, Temoignage::withTrashed()->where('commande_id', $commande->id)->count());
+    }
+
+    public function test_la_fondatrice_publie_un_temoignage_en_attente(): void
+    {
+        $admin = User::create([
+            'name' => 'Administratrice test', 'email' => 'admin.publication@kds.test',
+            'password' => 'motdepasse-de-test-1', 'role' => 'administratrice', 'actif' => true,
+        ]);
+        $temoignage = Temoignage::create([
+            'prenom' => 'Awa', 'texte' => 'Texte de test.', 'note' => 5, 'publie' => false, 'accord_at' => now(),
+        ]);
+
+        Livewire::actingAs($admin)
+            ->test(ListTemoignages::class)
+            ->callTableAction('publier', $temoignage)
+            ->callMountedAction();
+
+        $this->assertTrue($temoignage->fresh()->publie);
     }
 
     public function test_un_jeton_inconnu_renvoie_une_page_introuvable(): void

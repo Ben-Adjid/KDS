@@ -21,7 +21,7 @@ class TemoignageClientController extends Controller
         return view('pages.temoignage-saisie', [
             'jeton' => $jeton,
             'service' => $commande->service?->nom,
-            'dejaLaisse' => $commande->temoignage()->exists(),
+            'dejaLaisse' => $this->dejaLaisse($commande),
         ]);
     }
 
@@ -45,7 +45,7 @@ class TemoignageClientController extends Controller
             // Verrou : évite deux témoignages pour la même commande en cas de double envoi.
             $commande = Commande::query()->whereKey($commande->id)->lockForUpdate()->first();
 
-            if ($commande->temoignage()->exists()) {
+            if ($this->dejaLaisse($commande)) {
                 throw ValidationException::withMessages(['texte' => 'Un témoignage a déjà été envoyé pour cette commande.']);
             }
 
@@ -55,9 +55,10 @@ class TemoignageClientController extends Controller
                 'ville' => $donnees['ville'] ?? null,
                 'note' => $donnees['note'],
                 'texte' => $donnees['texte'],
-                // L'autorisation cochée par le client vaut accord écrit (TB-03) : publication immédiate.
+                // L'autorisation cochée par le client vaut accord écrit (TB-03). Le témoignage attend
+                // la validation de la fondatrice avant d'être publié.
                 'accord_at' => now(),
-                'publie' => true,
+                'publie' => false,
             ]);
         });
 
@@ -67,6 +68,12 @@ class TemoignageClientController extends Controller
     public function merci(): View
     {
         return view('pages.temoignage-merci');
+    }
+
+    // Inclut les témoignages supprimés : la contrainte d'unicité par commande les compte encore.
+    private function dejaLaisse(Commande $commande): bool
+    {
+        return Temoignage::withTrashed()->where('commande_id', $commande->id)->exists();
     }
 
     private function commande(string $jeton): Commande
