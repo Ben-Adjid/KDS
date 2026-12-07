@@ -129,9 +129,11 @@
             </ul>
         </div>
     </div>
-    <p class="border-t border-brand-700 px-[var(--spacing-page)] py-3 text-center text-xs text-brand-100">
-        © {{ now()->format('Y') }} Koubra Digital Service · en cours de formalisation
-    </p>
+    <div class="flex flex-col items-center justify-between gap-2 border-t border-brand-700 px-[var(--spacing-page)] py-3 text-xs text-brand-100 sm:flex-row">
+        <p>© {{ now()->format('Y') }} Koubra Digital Service · en cours de formalisation</p>
+        {{-- Accès discret à l'administration : pas dans la navigation visible par les clients. --}}
+        <a href="/admin" class="text-brand-100/70 underline-offset-4 hover:text-white hover:underline">Espace administration</a>
+    </div>
 </footer>
 </body>
 </html>

@@ -14,6 +14,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 // Détail d'une commande (V1-08, V1-09, V1-10) : changement de statut, montant, correction, note interne.
@@ -66,6 +67,26 @@ class VoirCommande extends ViewRecord
                     $this->executer(function () use ($data, $record) {
                         app(DemanderCorrection::class)($record, $data['description']);
                     }, 'Correction enregistrée');
+                }),
+
+            // Lien personnel à envoyer au client une fois la commande livrée : il laisse son témoignage et ses étoiles.
+            Action::make('demanderTemoignage')
+                ->label('Lien de témoignage')
+                ->color('gray')
+                ->visible(fn (Commande $record) => $record->statut === StatutCommande::LIVREE && ! $record->temoignage()->exists())
+                ->action(function (Commande $record) {
+                    if (! $record->jeton_temoignage) {
+                        $record->jeton_temoignage = (string) Str::uuid();
+                        $record->temoignage_demande_at = now();
+                        $record->save();
+                    }
+
+                    Notification::make()
+                        ->title('Lien de témoignage prêt à envoyer')
+                        ->body(url('/temoignage/'.$record->jeton_temoignage))
+                        ->success()
+                        ->persistent()
+                        ->send();
                 }),
 
             Action::make('noteInterne')

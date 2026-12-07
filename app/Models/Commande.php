@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 // Commande (cahier §10, RM-01, DO-03). Jamais supprimée physiquement (TB-02).
@@ -29,6 +30,12 @@ class Commande extends Model
             'date_livraison' => 'datetime',
             'anonymisee_at' => 'datetime',
         ];
+    }
+
+    // Témoignage laissé par le client après cette commande (un seul par commande).
+    public function temoignage(): HasOne
+    {
+        return $this->hasOne(Temoignage::class);
     }
 
     public function service(): BelongsTo

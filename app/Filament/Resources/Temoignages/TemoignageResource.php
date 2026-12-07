@@ -67,6 +67,7 @@ class TemoignageResource extends Resource
             ->columns([
                 TextColumn::make('prenom')->searchable(),
                 TextColumn::make('ville'),
+                TextColumn::make('note')->label('Note')->formatStateUsing(fn ($state) => $state ? $state.' / 5' : '—'),
                 IconColumn::make('publie')->label('Publié')->boolean(),
                 IconColumn::make('accord_at')->label('Accord')->boolean(),
             ])

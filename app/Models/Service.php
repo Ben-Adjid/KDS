@@ -34,6 +34,25 @@ class Service extends Model
         return $query->where('actif', true);
     }
 
+    // Promotion la plus avantageuse pour ce service, parmi celles en cours (service dédié ou tout le catalogue).
+    public function promotionEnCours(): ?Promotion
+    {
+        return Promotion::query()
+            ->enCours()
+            ->where(fn (Builder $q) => $q->whereNull('service_id')->orWhere('service_id', $this->id))
+            ->get()
+            ->sortBy(fn (Promotion $promotion) => $promotion->appliquerA($this->prix_fcfa))
+            ->first();
+    }
+
+    // Prix après promotion, ou null s'il n'y a pas de promotion en cours.
+    public function prixPromo(): ?int
+    {
+        $promotion = $this->promotionEnCours();
+
+        return $promotion ? $promotion->appliquerA($this->prix_fcfa) : null;
+    }
+
     // Services compris dans un pack (RT-02).
     public function composants(): BelongsToMany
     {

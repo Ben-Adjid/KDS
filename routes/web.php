@@ -4,6 +4,7 @@ use App\Http\Controllers\CommandeController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PagesPubliquesController;
 use App\Http\Controllers\PlanDuSiteController;
+use App\Http\Controllers\TemoignageClientController;
 use Illuminate\Support\Facades\Route;
 
 // Pages publiques de la version 1 (cahier §4.3 et §5).
@@ -31,3 +32,10 @@ Route::view('/conditions', 'pages.conditions')->name('conditions');
 
 // Référencement (cahier §16) : plan du site.
 Route::get('/sitemap.xml', PlanDuSiteController::class)->name('sitemap');
+
+// Témoignage client via lien personnel (un lien par commande, jeton uuid, limité comme le contact).
+Route::get('/temoignage/merci', [TemoignageClientController::class, 'merci'])->name('temoignage.merci');
+Route::get('/temoignage/{jeton}', [TemoignageClientController::class, 'create'])
+    ->where('jeton', '[0-9a-f\-]{36}')->name('temoignage.create');
+Route::post('/temoignage/{jeton}', [TemoignageClientController::class, 'store'])
+    ->where('jeton', '[0-9a-f\-]{36}')->middleware('throttle:contact')->name('temoignage.store');

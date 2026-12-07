@@ -27,7 +27,7 @@ class Temoignage extends Model
 
     protected $table = 'temoignages';
 
-    protected $fillable = ['prenom', 'ville', 'type_service', 'texte', 'note', 'accord_at', 'publie'];
+    protected $fillable = ['prenom', 'ville', 'type_service', 'texte', 'note', 'accord_at', 'publie', 'commande_id'];
 
     protected function casts(): array
     {
@@ -35,6 +35,20 @@ class Temoignage extends Model
             'publie' => 'boolean',
             'accord_at' => 'datetime',
         ];
+    }
+
+    // Libellés des services, tels qu'affichés sur le site (valeurs enregistrées : cv, lettre, …).
+    public const SERVICES = [
+        'cv' => 'CV',
+        'lettre' => 'Lettre de motivation',
+        'stage_emploi' => 'Demande d\'emploi ou de stage',
+        'administrative' => 'Lettre administrative',
+        'amelioration' => 'Amélioration de CV',
+    ];
+
+    public function libelleService(): ?string
+    {
+        return self::SERVICES[$this->type_service] ?? null;
     }
 
     public function scopePublic(Builder $query): Builder

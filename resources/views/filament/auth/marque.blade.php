@@ -5,5 +5,4 @@
     @else
         <span aria-hidden="true" class="fi-connexion-repere">KDS</span>
     @endif
-    <p class="fi-connexion-nom">Koubra Digital Service</p>
 </div>

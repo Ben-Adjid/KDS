@@ -71,6 +71,8 @@ class PagesPubliquesController extends Controller
     {
         return view('pages.temoignages', [
             'temoignages' => Temoignage::public()->latest('accord_at')->simplePaginate(6),
+            'noteMoyenne' => Temoignage::public()->whereNotNull('note')->avg('note'),
+            'nombreNotes' => Temoignage::public()->whereNotNull('note')->count(),
         ]);
     }
 

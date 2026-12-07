@@ -26,7 +26,14 @@
                     <p class="mt-2 min-h-[3rem] text-muted">{!! $service->resume ? e($service->resume) : a_fournir() !!}</p>
 
                     <div class="mt-6 border-t border-line pt-5">
-                        <p class="text-3xl font-bold text-brand-700">{{ \App\Support\Montant::fcfa($service->prix_fcfa) }}</p>
+                        @php($promo = $service->prixPromo())
+                        @if ($promo !== null && $promo < $service->prix_fcfa)
+                            <p class="text-sm font-semibold text-success">Promotion : {{ $service->promotionEnCours()?->nom }} ({{ $service->promotionEnCours()?->libelle() }})</p>
+                            <p class="text-3xl font-bold text-brand-700">{{ \App\Support\Montant::fcfa($promo) }}</p>
+                            <p class="mt-1 text-sm text-muted"><s>{{ \App\Support\Montant::fcfa($service->prix_fcfa) }}</s></p>
+                        @else
+                            <p class="text-3xl font-bold text-brand-700">{{ \App\Support\Montant::fcfa($service->prix_fcfa) }}</p>
+                        @endif
                         @if ($service->economie() > 0)
                             <p class="mt-1 text-sm text-muted">
                                 <s>{{ \App\Support\Montant::fcfa($service->prixSepare()) }}</s>
