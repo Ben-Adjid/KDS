@@ -1,0 +1,259 @@
+/* Thème de l'administration : socle Filament, aux couleurs et à la police du site public. */
+@import '@fontsource-variable/inter';
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament';
+@source '../../../../resources/views/filament';
+
+@theme {
+    --font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Titres de page dans la couleur de marque, avec un peu plus de rythme. */
+.fi-header-heading {
+    color: #1b1047;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* Cartes et sections : coins plus doux, bordure discrète, ombre légère. */
+.fi-section,
+.fi-wi-stats-overview-stat {
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgb(27 16 71 / 0.06);
+}
+
+/* Barre latérale : fond légèrement teinté pour la distinguer du contenu. */
+.fi-sidebar {
+    background-color: #f8f7fd;
+}
+
+/* Barre supérieure : fond blanc, filet de séparation net. */
+.fi-topbar > nav {
+    border-bottom: 1px solid #e3e0f0;
+}
+
+/* Page de connexion : carte centrée, titre dans la couleur de marque. */
+.fi-simple-main {
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgb(27 16 71 / 0.10);
+}
+
+/* Chiffres clés : valeurs dans la couleur de marque. */
+.fi-wi-stats-overview-stat-value {
+    color: #2437c6;
+}
+
+/* Page de connexion : fond dégradé de la marque, carte avec filet supérieur, marque centrée. */
+body:has(.fi-simple-page) {
+    background: linear-gradient(160deg, #f1f0ff 0%, #ffffff 55%, #f1f0ff 100%);
+    min-height: 100vh;
+}
+
+.fi-simple-page {
+    padding-block: 2.5rem;
+}
+
+.fi-simple-main {
+    border-top: 4px solid #2437c6;
+    padding: 2rem 2rem 2.25rem;
+    max-width: 26rem;
+}
+
+.fi-simple-header {
+    text-align: center;
+    gap: 0.5rem;
+}
+
+.fi-simple-header-heading {
+    color: #1b1047;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.fi-simple-header-subheading {
+    color: #55517a;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.fi-connexion-marque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.fi-connexion-repere {
+    display: inline-flex;
+    height: 3.25rem;
+    width: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.875rem;
+    background: #2437c6;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 16px rgb(27 16 71 / 0.25);
+}
+
+.fi-connexion-logo {
+    height: 3.5rem;
+    width: auto;
+    max-width: 12rem;
+    object-fit: contain;
+}
+
+.fi-connexion-nom {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #55517a;
+}
+
+/* Barre latérale : séparation nette, titres de groupe, élément actif en bleu nuit. */
+.fi-sidebar {
+    border-right: 1px solid #e3e0f0;
+    box-shadow: 1px 0 0 rgb(27 16 71 / 0.02);
+}
+
+.fi-sidebar-group-label {
+    margin-top: 1.25rem;
+    padding-inline: 1rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6a6690;
+}
+
+.fi-sidebar-item-btn {
+    margin-inline: 0.5rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fi-sidebar-item-btn:hover {
+    background-color: #f1f0ff;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar-item.fi-active .fi-sidebar-item-btn {
+    background-color: #2437c6;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgb(27 16 71 / 0.2);
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-icon {
+    color: #ffffff;
+}
+
+/* Barre supérieure : ombre légère pour la détacher du contenu. */
+.fi-topbar > nav {
+    box-shadow: 0 1px 3px rgb(27 16 71 / 0.08);
+}
+
+/* Sélecteur « par page » : un seul cadre propre, arrondi, aux couleurs de la marque. */
+.fi-pagination-records-per-page-select-ctn {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid #e3e0f0;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+}
+
+.fi-pagination-records-per-page-select {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+    color: #55517a;
+}
+
+.fi-pagination-records-per-page-select-ctn select {
+    border: 0;
+    border-left: 1px solid #e3e0f0;
+    padding: 0.4rem 2rem 0.4rem 0.75rem;
+    background-color: #f8f7fd;
+    font-weight: 600;
+    color: #1b1047;
+    border-radius: 0;
+}
+
+/* Pagination : boutons et page active dans la couleur de marque. */
+.fi-pagination-item-btn[aria-current="page"],
+.fi-pagination-item.fi-active .fi-pagination-item-btn {
+    background-color: #2437c6;
+    color: #ffffff;
+}
+
+/* Un seul cadre autour du sélecteur « par page » (le libellé n'en ajoute pas). */
+.fi-pagination-records-per-page-select {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* Libellé de l'élément actif lisible sur le fond bleu nuit. */
+.fi-sidebar-item.fi-active .fi-sidebar-item-label {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Pagination des tableaux : Précédent / numéros / Suivant d'un côté, « par page » de l'autre, sans rien écraser. */
+.fi-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+}
+
+.fi-pagination-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fi-pagination-items {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.fi-pagination-items > li {
+    flex-shrink: 0;
+}
+
+.fi-pagination-previous-btn,
+.fi-pagination-next-btn {
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+.fi-pagination-item-btn {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    border-radius: 0.5rem;
+}
+
+/* Numéro de la page active : le libellé hérite du blanc du bouton. */
+.fi-pagination-item.fi-active .fi-pagination-item-label {
+    color: #ffffff;
+}
+
+/* Le sélecteur « par page » ne doit jamais être écrasé par la navigation. */
+.fi-pagination-records-per-page-select-ctn,
+.fi-pagination-overview {
+    flex-shrink: 0;
+}
+
+/* Sélecteur « par page » toujours visible, quelle que soit la largeur de l'écran. */
+.fi-pagination-records-per-page-select {
+    display: inline-flex;
+    align-items: center;
+}
