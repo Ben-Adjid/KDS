@@ -33,7 +33,7 @@
 
                 @if ($errors->any())
                     <div role="alert" class="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-semibold text-red-800">
-                        Certains champs demandent une correction. Vérifiez les messages ci-dessous.
+                        {{ $errors->first('limite') ?: 'Certains champs demandent une correction. Vérifiez les messages ci-dessous.' }}
                     </div>
                 @endif
 
