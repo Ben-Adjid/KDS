@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Models\Commande;
 use Filament\Pages\Page;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\WithPagination;
 
@@ -16,9 +17,9 @@ class Clients extends Page
 
     protected static ?string $navigationLabel = 'Clients';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Activité';
+    protected static string|\UnitEnum|null $navigationGroup = 'Activité';
 
-    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedUsers;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
     protected static ?int $navigationSort = 3;
 

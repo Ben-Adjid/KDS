@@ -17,6 +17,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -34,11 +35,11 @@ class RealisationResource extends Resource
 
     protected static ?string $navigationLabel = 'Réalisations';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Contenu du site';
+    protected static string|\UnitEnum|null $navigationGroup = 'Catalogue';
 
-    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedPhoto;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 2;
 
     public static function form(Schema $schema): Schema
     {

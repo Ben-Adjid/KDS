@@ -11,6 +11,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -23,17 +24,17 @@ class ParametreResource extends Resource
 
     protected static ?string $modelLabel = 'paramètre';
 
-    protected static ?string $pluralModelLabel = 'Paramètres';
+    protected static ?string $pluralModelLabel = 'Identité du site';
 
     protected static bool $hasTitleCaseModelLabel = false;
 
-    protected static ?string $navigationLabel = 'Paramètres';
+    protected static ?string $navigationLabel = 'Identité du site';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Réglages';
+    protected static string|\UnitEnum|null $navigationGroup = 'Site';
 
-    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedCog6Tooth;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     public const IMAGES = ['logo', 'photo_fondatrice'];
 

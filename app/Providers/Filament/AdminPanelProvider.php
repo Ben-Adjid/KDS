@@ -32,7 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->registration(null)
             // Même apparence claire que le site public ; thème du projet pour les vues personnalisées.
             ->darkMode(false)
-            ->navigationGroups(['Activité', 'Contenu du site', 'Réglages'])
+            ->navigationGroups(['Activité', 'Catalogue', 'Site', 'Administration'])
             ->renderHook(
                 PanelsRenderHook::SIMPLE_PAGE_START,
                 fn () => view('filament.auth.marque'),

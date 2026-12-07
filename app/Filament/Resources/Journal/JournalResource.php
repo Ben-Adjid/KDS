@@ -6,6 +6,7 @@ use App\Filament\Resources\Journal\Pages\ListJournal;
 use App\Models\JournalEntree;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -23,11 +24,11 @@ class JournalResource extends Resource
 
     protected static ?string $navigationLabel = 'Journal';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Réglages';
+    protected static string|\UnitEnum|null $navigationGroup = 'Administration';
 
-    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedClipboardDocumentList;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $slug = 'journal';
 

@@ -8,6 +8,7 @@ use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -25,9 +26,9 @@ class ContactResource extends Resource
 
     protected static ?string $navigationLabel = 'Messages de contact';
 
-    protected static string | \UnitEnum | null $navigationGroup = 'Activité';
+    protected static string|\UnitEnum|null $navigationGroup = 'Activité';
 
-    protected static string | \BackedEnum | null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedEnvelope;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedEnvelope;
 
     protected static ?int $navigationSort = 2;
 
