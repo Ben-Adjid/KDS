@@ -33,6 +33,8 @@
     @yield('structure')
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {{-- Couleurs de marque calculées depuis le logo : elles remplacent celles par défaut de la feuille de styles. --}}
+    {!! \App\Support\PaletteLogo::styleCss() !!}
 </head>
 <body class="flex min-h-screen flex-col">
 

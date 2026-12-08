@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Auth\ConnexionAdmin;
+use App\Support\PaletteLogo;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -40,23 +41,11 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->sidebarCollapsibleOnDesktop()
             ->unsavedChangesAlerts()
-            // Couleurs tirées du logo KDS : bleu royal (600 = #2437c6) et bleu nuit (900 = #1b1047).
+            // Couleurs de marque calculées depuis le logo (voir PaletteLogo) : elles suivent un changement de logo.
             ->colors([
-                'primary' => [
-                    50 => '#f1f0ff',
-                    100 => '#e2e0ff',
-                    200 => '#c4c0ff',
-                    300 => '#a29cff',
-                    400 => '#7f76f5',
-                    500 => '#5b50e6',
-                    600 => '#2437c6',
-                    700 => '#1f2fa8',
-                    800 => '#1b2785',
-                    900 => '#1b1047',
-                    950 => '#120a33',
-                ],
+                'primary' => PaletteLogo::ramp(),
             ])
-            ->brandLogo(asset('images/logo-kds.webp'))
+            ->brandLogo(fn () => parametre_image('logo') ?? asset('images/logo-kds.webp'))
             ->brandLogoHeight('2.5rem')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

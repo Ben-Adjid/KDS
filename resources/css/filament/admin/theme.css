@@ -11,7 +11,7 @@
 
 /* Titres de page dans la couleur de marque, avec un peu plus de rythme. */
 .fi-header-heading {
-    color: #1b1047;
+    color: var(--primary-900);
     font-weight: 700;
     letter-spacing: -0.01em;
 }
@@ -41,12 +41,12 @@
 
 /* Chiffres clés : valeurs dans la couleur de marque. */
 .fi-wi-stats-overview-stat-value {
-    color: #2437c6;
+    color: var(--primary-600);
 }
 
 /* Page de connexion : fond dégradé de la marque, carte avec filet supérieur, marque centrée. */
 body:has(.fi-simple-page) {
-    background: linear-gradient(160deg, #f1f0ff 0%, #ffffff 55%, #f1f0ff 100%);
+    background: linear-gradient(160deg, var(--primary-50) 0%, #ffffff 55%, var(--primary-50) 100%);
     min-height: 100vh;
 }
 
@@ -55,7 +55,7 @@ body:has(.fi-simple-page) {
 }
 
 .fi-simple-main {
-    border-top: 4px solid #2437c6;
+    border-top: 4px solid var(--primary-600);
     padding: 2rem 2rem 2.25rem;
     max-width: 26rem;
 }
@@ -66,7 +66,7 @@ body:has(.fi-simple-page) {
 }
 
 .fi-simple-header-heading {
-    color: #1b1047;
+    color: var(--primary-900);
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -93,7 +93,7 @@ body:has(.fi-simple-page) {
     align-items: center;
     justify-content: center;
     border-radius: 0.875rem;
-    background: #2437c6;
+    background: var(--primary-600);
     color: #ffffff;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -138,12 +138,12 @@ body:has(.fi-simple-page) {
 }
 
 .fi-sidebar-item-btn:hover {
-    background-color: #f1f0ff;
+    background-color: var(--primary-50);
 }
 
 .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
 .fi-sidebar-item.fi-active .fi-sidebar-item-btn {
-    background-color: #2437c6;
+    background-color: var(--primary-600);
     color: #ffffff;
     box-shadow: 0 4px 10px rgb(27 16 71 / 0.2);
 }
@@ -179,14 +179,14 @@ body:has(.fi-simple-page) {
     padding: 0.4rem 2rem 0.4rem 0.75rem;
     background-color: #f8f7fd;
     font-weight: 600;
-    color: #1b1047;
+    color: var(--primary-900);
     border-radius: 0;
 }
 
 /* Pagination : boutons et page active dans la couleur de marque. */
 .fi-pagination-item-btn[aria-current="page"],
 .fi-pagination-item.fi-active .fi-pagination-item-btn {
-    background-color: #2437c6;
+    background-color: var(--primary-600);
     color: #ffffff;
 }
 
