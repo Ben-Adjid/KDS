@@ -84,7 +84,7 @@ class TemoignageResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('prenom')->label('Prénom')->searchable(),
-                TextColumn::make('ville')->placeholder('—'),
+                TextColumn::make('ville')->searchable()->placeholder('—'),
                 TextColumn::make('note')->label('Note')->formatStateUsing(fn ($state) => $state ? $state.' / 5' : '—'),
                 TextColumn::make('texte')->label('Témoignage')->limit(70)->wrap(),
                 TextColumn::make('statut')->label('Statut')->badge()

@@ -43,8 +43,8 @@ class ContactResource extends Resource
             ->columns([
                 TextColumn::make('created_at')->label('Reçu le')->dateTime('d/m/Y H:i')->sortable(),
                 TextColumn::make('nom')->searchable(),
-                TextColumn::make('email')->label('E-mail')->placeholder('—'),
-                TextColumn::make('telephone')->label('Téléphone')->placeholder('—'),
+                TextColumn::make('email')->label('E-mail')->searchable()->placeholder('—'),
+                TextColumn::make('telephone')->label('Téléphone')->searchable()->placeholder('—'),
                 TextColumn::make('message')->limit(80),
                 TextColumn::make('traitee_at')->label('Traité le')->dateTime('d/m/Y H:i')->placeholder('À traiter'),
             ])

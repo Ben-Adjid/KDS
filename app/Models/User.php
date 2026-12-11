@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\Journalise;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasAvatar;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -16,7 +17,7 @@ use Illuminate\Notifications\Notifiable;
 // Administrateurs (cahier §9 : compte nominatif, pas d'inscription publique).
 #[Fillable(['name', 'email', 'password', 'role', 'actif'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements FilamentUser
+class User extends Authenticatable implements FilamentUser, HasAvatar
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Journalise, Notifiable, SoftDeletes;
@@ -40,6 +41,12 @@ class User extends Authenticatable implements FilamentUser
             'bloque_jusqu_a' => 'datetime',
             'derniere_connexion' => 'datetime',
         ];
+    }
+
+    // Avatar de l'administration : la photo de la fondatrice (Paramètres), sinon les initiales.
+    public function getFilamentAvatarUrl(): ?string
+    {
+        return image_optimisee('photo_fondatrice', 120);
     }
 
     public function canAccessPanel(Panel $panel): bool

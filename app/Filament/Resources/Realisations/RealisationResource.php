@@ -107,6 +107,7 @@ class RealisationResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('titre')->searchable()->sortable(),
+                TextColumn::make('service.nom')->label('Service')->searchable()->sortable(),
                 TextColumn::make('type'),
                 TextColumn::make('statut')->label('Statut')->badge()
                     ->state(fn (Realisation $realisation) => match (true) {

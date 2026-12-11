@@ -168,7 +168,8 @@ class CommandeResource extends Resource
                 TextColumn::make('created_at')->label('Reçue le')->dateTime('d/m/Y H:i')->sortable(),
                 TextColumn::make('nom')->label('Nom')->searchable(),
                 TextColumn::make('telephone')->label('Téléphone')->searchable(),
-                TextColumn::make('service.nom')->label('Service')->sortable(),
+                TextColumn::make('service.nom')->label('Service')->searchable()->sortable(),
+                TextColumn::make('email')->label('E-mail')->searchable()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('statut')
                     ->label('Statut')
                     ->badge()
