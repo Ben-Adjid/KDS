@@ -6,9 +6,10 @@ use App\Filament\Resources\Realisations\Pages\CreateRealisation;
 use App\Filament\Resources\Realisations\Pages\EditRealisation;
 use App\Filament\Resources\Realisations\Pages\ListRealisations;
 use App\Models\Realisation;
+use Closure;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -16,9 +17,10 @@ use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -63,13 +65,41 @@ class RealisationResource extends Resource
                     ->visibility('public'),
             ]),
             Section::make('Publication')->columns(2)->schema([
-                Toggle::make('anonymisee')->label('Anonymisation confirmée')
-                    ->helperText('Nom, téléphone, adresse et autres données personnelles retirés de l\'image.'),
-                DateTimePicker::make('accord_at')->label('Accord écrit reçu le')
+                Toggle::make('anonymisee')->label('J\'ai masqué le fichier avant de le téléverser')->live()
+                    ->afterStateUpdated(fn (Set $set, Get $get) => self::retirerPublicationSiIncomplete($set, $get))
+                    ->helperText('À cocher seulement si le nom, le téléphone, l\'e-mail, la photo et la date de naissance sont masqués sur le fichier AVANT son téléversement. Le site n\'efface rien automatiquement.'),
+                DatePicker::make('accord_at')->label('Accord écrit reçu le')->live()
+                    ->afterStateUpdated(fn (Set $set, Get $get) => self::retirerPublicationSiIncomplete($set, $get))
                     ->helperText('À renseigner uniquement lorsque l\'accord écrit de la personne est reçu.'),
-                Toggle::make('publiee')->label('Publiée sur le site'),
+                // Grisé tant que l'anonymisation et l'accord ne sont pas renseignés : plus besoin d'une erreur après coup.
+                Toggle::make('publiee')->label('Publiée sur le site')
+                    ->disabled(fn (Get $get) => ! self::pretePourPublication($get))
+                    ->dehydrated()
+                    ->dehydrateStateUsing(fn (bool $state, Get $get) => $state && self::pretePourPublication($get))
+                    ->helperText(fn (Get $get) => self::pretePourPublication($get)
+                        ? 'La réalisation apparaîtra sur le site.'
+                        : 'Disponible une fois « Anonymisation confirmée » cochée et la date d\'accord renseignée.')
+                    ->rule(fn (Get $get) => function (string $attribute, mixed $valeur, Closure $fail) use ($get) {
+                        if ($valeur && ! self::pretePourPublication($get)) {
+                            $fail('Publication impossible : cochez « Anonymisation confirmée » et renseignez la date de l\'accord écrit.');
+                        }
+                    }),
             ]),
         ]);
+    }
+
+    // Anonymisation confirmée et accord écrit renseigné : la réalisation peut être publiée.
+    private static function pretePourPublication(Get $get): bool
+    {
+        return (bool) $get('anonymisee') && filled($get('accord_at'));
+    }
+
+    // Si une condition manque, on retire la publication pour ne pas garder un état refusé.
+    private static function retirerPublicationSiIncomplete(Set $set, Get $get): void
+    {
+        if (! self::pretePourPublication($get)) {
+            $set('publiee', false);
+        }
     }
 
     public static function table(Table $table): Table
@@ -78,8 +108,17 @@ class RealisationResource extends Resource
             ->columns([
                 TextColumn::make('titre')->searchable()->sortable(),
                 TextColumn::make('type'),
-                IconColumn::make('publiee')->label('Publiée')->boolean(),
-                IconColumn::make('accord_at')->label('Accord')->boolean(),
+                TextColumn::make('statut')->label('Statut')->badge()
+                    ->state(fn (Realisation $realisation) => match (true) {
+                        $realisation->publiee => 'Publiée',
+                        $realisation->anonymisee && $realisation->accord_at !== null => 'Prête à publier',
+                        default => 'Incomplète',
+                    })
+                    ->color(fn (string $state) => match ($state) {
+                        'Publiée' => 'success',
+                        'Prête à publier' => 'warning',
+                        default => 'gray',
+                    }),
             ])
             ->recordActions([
                 EditAction::make()->label('Modifier'),

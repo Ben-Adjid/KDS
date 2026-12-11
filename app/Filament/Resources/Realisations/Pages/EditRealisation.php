@@ -11,4 +11,10 @@ class EditRealisation extends EditRecord
     use NotifieEnregistrement;
 
     protected static string $resource = RealisationResource::class;
+
+    // Après enregistrement, retour à la liste des réalisations.
+    protected function getRedirectUrl(): string
+    {
+        return RealisationResource::getUrl('index');
+    }
 }

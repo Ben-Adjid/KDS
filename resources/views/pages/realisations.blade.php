@@ -49,7 +49,7 @@
                         <p class="text-sm font-semibold text-muted">{{ $realisation->service?->nom }} · anonymisé</p>
                         <p class="mt-2 font-semibold">{{ $realisation->titre }}</p>
                         @if ($realisation->image_path)
-                            <img src="{{ Storage::disk('public')->url($realisation->image_path) }}" alt="Exemple anonymisé : {{ $realisation->titre }}" loading="lazy" decoding="async" class="mt-3 aspect-[4/3] w-full rounded-md object-cover">
+                            <img src="{{ Storage::disk('public')->url($realisation->image_path) }}" alt="Exemple anonymisé : {{ $realisation->titre }}" loading="lazy" decoding="async" class="mt-3 h-auto w-full rounded-md border border-line">
                         @endif
                         @if ($realisation->document_path)
                             <a href="{{ Storage::disk('public')->url($realisation->document_path) }}" class="btn-secondaire mt-auto !min-h-10 !px-3 !py-1.5 text-sm" download>Télécharger l'exemple (PDF)</a>

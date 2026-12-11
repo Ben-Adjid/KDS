@@ -35,12 +35,15 @@ class AdminPanelProvider extends PanelProvider
             ->darkMode(false)
             ->navigationGroups(['Activité', 'Catalogue', 'Site', 'Administration'])
             ->renderHook(
+                PanelsRenderHook::BODY_END,
+                fn () => view('filament.quitter-sans-enregistrer'),
+            )
+            ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
                 fn () => view('filament.auth.retour-site'),
             )
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->sidebarCollapsibleOnDesktop()
-            ->unsavedChangesAlerts()
             // Couleurs de marque calculées depuis le logo (voir PaletteLogo) : elles suivent un changement de logo.
             ->colors([
                 'primary' => PaletteLogo::ramp(),

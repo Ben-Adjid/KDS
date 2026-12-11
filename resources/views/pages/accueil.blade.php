@@ -89,7 +89,7 @@
                             <p class="text-xs font-semibold uppercase tracking-wide text-muted">{{ $realisation->service?->nom ?? 'Exemple' }} · anonymisé</p>
                             <p class="mt-2 font-semibold text-brand-900">{{ $realisation->titre }}</p>
                             @if ($realisation->image_path)
-                                <img src="{{ Storage::disk('public')->url($realisation->image_path) }}" alt="Exemple anonymisé : {{ $realisation->titre }}" loading="lazy" decoding="async" class="mt-3 aspect-[4/3] w-full rounded-md object-cover">
+                                <img src="{{ Storage::disk('public')->url($realisation->image_path) }}" alt="Exemple anonymisé : {{ $realisation->titre }}" loading="lazy" decoding="async" class="mt-3 h-auto w-full rounded-md border border-line">
                             @endif
                         </li>
                     @endforeach

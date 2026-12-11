@@ -257,3 +257,42 @@ body:has(.fi-simple-page) {
     display: inline-flex;
     align-items: center;
 }
+
+/* Notifications (toasts) : carte blanche, bord coloré selon le statut, typographie du site. */
+.fi-body .fi-no-notification {
+    border: 1px solid #e3e0f0;
+    border-left: 5px solid #2437c6;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 18px 40px rgb(27 16 71 / 0.18);
+    overflow: hidden;
+}
+
+.fi-body .fi-no-notification.fi-status-success {
+    border-left-color: #1e6b3a;
+}
+
+.fi-body .fi-no-notification.fi-status-danger {
+    border-left-color: #b4162e;
+}
+
+.fi-body .fi-no-notification.fi-status-warning {
+    border-left-color: #b45309;
+}
+
+.fi-body .fi-no-notification-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1b1047;
+}
+
+.fi-body .fi-no-notification-body {
+    margin-top: 0.25rem;
+    line-height: 1.5;
+    color: #55517a;
+}
+
+.fi-body .fi-no-notification-date {
+    font-size: 0.75rem;
+    color: #6a6690;
+}
